@@ -59,6 +59,10 @@ Route::prefix('site/{subdominio}')
         Route::get('/contato', [PublicSiteController::class, 'contato'])->name('contato');
         Route::get('/logo', [PublicSiteController::class, 'logo'])->name('logo');
         Route::get('/sitemap.xml', [PublicSiteController::class, 'sitemap'])->name('sitemap');
+        Route::get('/feed.xml', \App\Http\Controllers\Site\PortalFeedController::class)->name('feed');
+        Route::get('/manifest.json', [\App\Http\Controllers\Site\PwaController::class, 'manifest'])->name('manifest');
+        Route::get('/comparar', [\App\Http\Controllers\Site\CompareController::class, 'index'])->name('compare');
+        Route::get('/sobre', [PublicSiteController::class, 'sobre'])->name('sobre');
         Route::get('/robots.txt', [PublicSiteController::class, 'robots'])->name('robots');
         Route::post('/contato', [PublicLeadController::class, 'store'])
             ->middleware('throttle:contact')
@@ -74,9 +78,17 @@ Route::middleware(['auth', 'verified', 'tenant'])->prefix('assinatura')->name('b
     Route::get('/portal', [SubscriptionController::class, 'portal'])->name('portal');
 });
 
-Route::middleware(['auth', 'verified', 'tenant', 'subscribed'])->prefix('painel')->name('painel.')->group(function () {
+Route::middleware(['auth', 'verified', 'tenant', 'subscribed', 'tenant.2fa'])->prefix('painel')->name('painel.')->group(function () {
     Route::get('/', PainelDashboardController::class)->name('dashboard');
     Route::get('/busca', \App\Http\Controllers\Painel\SearchController::class)->name('search');
+    Route::get('/leads/polling', \App\Http\Controllers\Painel\LeadPollingController::class)->name('leads.polling');
+    Route::get('/relatorios', [\App\Http\Controllers\Painel\RelatorioController::class, 'index'])->name('relatorios.index');
+    Route::get('/relatorios/exportar/leads', [\App\Http\Controllers\Painel\RelatorioController::class, 'exportLeads'])->name('relatorios.export.leads');
+    Route::get('/relatorios/exportar/imoveis', [\App\Http\Controllers\Painel\RelatorioController::class, 'exportImoveis'])->name('relatorios.export.imoveis');
+    Route::get('/relatorios/exportar/comissoes', [\App\Http\Controllers\Painel\RelatorioController::class, 'exportComissoes'])->name('relatorios.export.comissoes');
+    Route::get('/atividade', [\App\Http\Controllers\Painel\AuditLogController::class, 'index'])->name('atividade.index');
+    Route::get('/importacao', [\App\Http\Controllers\Painel\ImportacaoController::class, 'index'])->name('importacao.index');
+    Route::post('/importacao', [\App\Http\Controllers\Painel\ImportacaoController::class, 'store'])->name('importacao.store');
     Route::resource('imoveis', ImovelController::class)->parameters(['imoveis' => 'imovel'])->except(['store', 'update']);
     Route::post('imoveis', [ImovelController::class, 'store'])->middleware('throttle:media-upload')->name('imoveis.store');
     Route::match(['put', 'patch'], 'imoveis/{imovel}', [ImovelController::class, 'update'])->middleware('throttle:media-upload')->name('imoveis.update');
@@ -116,6 +128,7 @@ Route::middleware(['auth', 'verified', 'tenant', 'subscribed'])->prefix('painel'
     Route::post('clientes/{cliente}/anonimizar', [ClienteController::class, 'anonymize'])->name('clientes.anonymize');
     Route::get('configuracoes', [\App\Http\Controllers\Painel\ConfiguracaoController::class, 'edit'])->name('configuracoes.edit');
     Route::put('configuracoes', [\App\Http\Controllers\Painel\ConfiguracaoController::class, 'update'])->name('configuracoes.update');
+    Route::post('configuracoes/verificar-dominio', [\App\Http\Controllers\Painel\ConfiguracaoController::class, 'verifyDominio'])->name('configuracoes.verify-domain');
     Route::get('configuracoes/logo', [\App\Http\Controllers\Painel\ConfiguracaoController::class, 'logo'])->name('configuracoes.logo');
     Route::middleware('plan.feature:agenda')->group(function () {
         Route::get('visitas', [\App\Http\Controllers\Painel\VisitaController::class, 'index'])->name('visitas.index');

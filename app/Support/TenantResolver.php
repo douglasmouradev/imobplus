@@ -30,9 +30,8 @@ class TenantResolver
             $ttl,
             fn () => Imobiliaria::query()
                 ->where('ativo', true)
-                ->where(function ($query) use ($host) {
-                    $query->where('dominio_custom', $host);
-                })
+                ->where('dominio_custom', $host)
+                ->when(config('imobplus.require_domain_verification'), fn ($q) => $q->whereNotNull('dominio_custom_verified_at'))
                 ->first(),
         );
     }

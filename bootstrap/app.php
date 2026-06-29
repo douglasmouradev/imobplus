@@ -62,6 +62,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'tenant.public' => \App\Http\Middleware\ResolvePublicTenant::class,
             'plan.feature' => \App\Http\Middleware\EnsurePlanFeature::class,
             'super_admin.2fa' => \App\Http\Middleware\EnsureSuperAdminTwoFactor::class,
+            'tenant.2fa' => \App\Http\Middleware\EnsureTenantTwoFactor::class,
+            'api.ip' => \App\Http\Middleware\EnsureApiIpAllowlist::class,
             'ability' => \Laravel\Sanctum\Http\Middleware\CheckAbilities::class,
             'abilities' => \Laravel\Sanctum\Http\Middleware\CheckForAnyAbility::class,
         ]);

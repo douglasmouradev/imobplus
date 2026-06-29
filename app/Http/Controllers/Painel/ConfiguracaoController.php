@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Configuracao\ConfiguracaoRequest;
 use App\Models\AuditLog;
 use App\Services\TenantContext;
+use App\Support\CustomDomainVerifier;
 use App\Support\MediaStorage;
+use App\Support\TenantResolver;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
@@ -45,9 +47,15 @@ class ConfiguracaoController extends Controller
             unset($config['logo_path']);
         }
 
+        $dominioNovo = $request->dominioCustom();
+        $dominioAnterior = $imobiliaria->dominio_custom;
+
         $imobiliaria->update([
             'configuracoes' => $config,
-            'dominio_custom' => $request->dominioCustom(),
+            'dominio_custom' => $dominioNovo,
+            'dominio_custom_verified_at' => $dominioNovo !== $dominioAnterior
+                ? null
+                : $imobiliaria->dominio_custom_verified_at,
         ]);
 
         \App\Support\TenantResolver::forget($imobiliaria);
@@ -61,6 +69,26 @@ class ConfiguracaoController extends Controller
         ]);
 
         return back()->with('status', 'Configurações salvas.');
+    }
+
+    public function verifyDominio(): RedirectResponse
+    {
+        $this->authorize('configuracoes.gerenciar');
+
+        $imobiliaria = TenantContext::get();
+
+        if (! $imobiliaria->dominio_custom) {
+            return back()->with('status', 'Informe um domínio customizado primeiro.');
+        }
+
+        if (CustomDomainVerifier::verify($imobiliaria)) {
+            $imobiliaria->update(['dominio_custom_verified_at' => now()]);
+            TenantResolver::forget($imobiliaria);
+
+            return back()->with('status', 'Domínio verificado com sucesso.');
+        }
+
+        return back()->with('status', 'DNS ainda não aponta para esta plataforma. Verifique A/CNAME.');
     }
 
     public function logo(): Response

@@ -16,6 +16,8 @@ use App\Models\Cliente;
 use App\Models\Imovel;
 use App\Models\Lead;
 use App\Models\LeadInteracao;
+use App\Models\Proposta;
+use App\Models\Visita;
 use App\Models\User;
 use App\Services\TenantContext;
 use App\Support\CorretorVisibility;
@@ -124,9 +126,43 @@ class LeadController extends Controller
         $this->authorize('view', $lead);
         $lead->load(['imovel', 'cliente', 'corretor', 'interacoes.user']);
 
+        $timeline = collect();
+
+        foreach ($lead->interacoes as $interacao) {
+            $timeline->push([
+                'tipo' => 'interacao',
+                'label' => LeadInteracaoTipo::from($interacao->tipo)->label(),
+                'data' => $interacao->realizada_em,
+                'usuario' => $interacao->user?->name,
+                'conteudo' => $interacao->conteudo,
+            ]);
+        }
+
+        Visita::query()->where('lead_id', $lead->id)->each(function (Visita $visita) use ($timeline) {
+            $timeline->push([
+                'tipo' => 'visita',
+                'label' => 'Visita '.$visita->status->label(),
+                'data' => $visita->agendada_para,
+                'usuario' => $visita->corretor?->name,
+                'conteudo' => $visita->notas,
+            ]);
+        });
+
+        Proposta::query()->where('lead_id', $lead->id)->each(function (Proposta $proposta) use ($timeline) {
+            $timeline->push([
+                'tipo' => 'proposta',
+                'label' => 'Proposta #'.$proposta->id,
+                'data' => $proposta->created_at,
+                'usuario' => null,
+                'conteudo' => $proposta->status->label(),
+                'url' => route('painel.propostas.show', $proposta),
+            ]);
+        });
+
         return view('painel.leads.show', [
             'lead' => $lead,
             'tiposInteracao' => LeadInteracaoTipo::cases(),
+            'timeline' => $timeline->sortByDesc('data')->values(),
         ]);
     }
 

@@ -29,4 +29,13 @@ return [
         'profissional' => env('STRIPE_PRICE_PROFISSIONAL'),
         'enterprise' => env('STRIPE_PRICE_ENTERPRISE'),
     ],
+
+    'analytics_id' => env('IMOBPLUS_ANALYTICS_ID'),
+    'api_token_ttl_days' => (int) env('IMOBPLUS_API_TOKEN_TTL_DAYS', 365),
+    'require_domain_verification' => env('IMOBPLUS_REQUIRE_DOMAIN_VERIFICATION', true),
+    'lead_sla_hours' => (int) env('IMOBPLUS_LEAD_SLA_HOURS', 24),
+
+    'mysqldump_path' => env('IMOBPLUS_MYSQLDUMP_PATH'),
+    'backup_docker' => env('IMOBPLUS_BACKUP_DOCKER', true),
+    'backup_docker_service' => env('IMOBPLUS_BACKUP_DOCKER_SERVICE', 'mysql'),
 ];

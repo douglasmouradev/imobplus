@@ -6,8 +6,10 @@ use App\Models\Imobiliaria;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
+use App\Notifications\WelcomeNotification;
 use App\Rules\Turnstile;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -82,6 +84,8 @@ class RegisterImobiliaria
             $user->sendEmailVerificationNotification();
 
             $user->assignRole('dono');
+
+            Notification::send($user, new WelcomeNotification($imobiliaria));
 
             Log::info('onboarding.signup', [
                 'imobiliaria_id' => $imobiliaria->id,

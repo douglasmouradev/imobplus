@@ -12,6 +12,8 @@
         </x-slot:actions>
     </x-ui.page-header>
 
+    <p data-lead-polling="{{ route('painel.leads.polling') }}" class="ui-alert-error mb-4 hidden text-sm"></p>
+
     <p class="ui-kanban-hint hidden md:block">Arraste os cards entre colunas ou deslize para ver todos os estágios →</p>
     <p class="mb-4 text-sm text-ink-muted md:hidden">Use o seletor de estágio em cada card ou a lista abaixo.</p>
 

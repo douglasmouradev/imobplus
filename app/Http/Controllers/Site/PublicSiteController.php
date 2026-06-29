@@ -75,6 +75,15 @@ class PublicSiteController extends Controller
             ->header('Cache-Control', 'public, max-age=600');
     }
 
+    public function sobre(): View
+    {
+        $imobiliaria = TenantContext::get();
+        $texto = $imobiliaria->config('sobre_texto')
+            ?: "{$imobiliaria->nome} — imobiliária de confiança. Entre em contato para conhecer nosso portfólio.";
+
+        return view('site.sobre', compact('imobiliaria', 'texto'));
+    }
+
     public function logo(): Response
     {
         $imobiliaria = TenantContext::get();

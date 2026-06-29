@@ -9,7 +9,9 @@ use App\Models\User;
 use App\Services\TenantContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use App\Notifications\EquipeInviteNotification;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -48,15 +50,18 @@ class EquipeController extends Controller
         $imobiliaria = TenantContext::get();
         abort_unless($imobiliaria?->canAddUser(), 403, 'Limite de usuários do plano atingido.');
 
+        $password = $request->string('password')->toString();
+
         $user = User::query()->create([
             'imobiliaria_id' => $imobiliaria->id,
             'name' => $request->string('name')->toString(),
             'email' => $request->string('email')->toString(),
-            'password' => Hash::make($request->string('password')->toString()),
+            'password' => Hash::make($password),
         ]);
 
         $user->assignRole($request->string('role')->toString());
         $user->sendEmailVerificationNotification();
+        $user->notify(new EquipeInviteNotification($password, $request->user()));
 
         AuditLog::query()->create([
             'user_id' => $request->user()->id,

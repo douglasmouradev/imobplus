@@ -7,8 +7,10 @@ use App\Enums\LeadEstagio;
 use App\Enums\LeadOrigem;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\StorePublicLeadRequest;
+use App\Models\Consentimento;
 use App\Models\Lead;
 use App\Services\TenantContext;
+use App\Support\LeadAssignment;
 use Illuminate\Http\RedirectResponse;
 
 class PublicLeadController extends Controller
@@ -22,9 +24,12 @@ class PublicLeadController extends Controller
         $imobiliaria = TenantContext::get();
         $data = $request->validated();
 
+        $corretorId = LeadAssignment::nextCorretor($imobiliaria);
+
         $lead = Lead::query()->create([
             'imobiliaria_id' => $imobiliaria->id,
             'imovel_id' => $data['imovel_id'] ?? null,
+            'corretor_id' => $corretorId,
             'nome' => $data['nome'],
             'email' => $data['email'],
             'telefone' => $data['telefone'] ?? null,
@@ -34,6 +39,16 @@ class PublicLeadController extends Controller
             'consentimento_at' => now(),
             'consentimento_ip' => $request->ip(),
             'consentimento_versao' => config('imobplus.legal_version'),
+        ]);
+
+        Consentimento::query()->create([
+            'imobiliaria_id' => $imobiliaria->id,
+            'email' => $data['email'] ?? null,
+            'finalidade' => 'contato_site',
+            'versao' => config('imobplus.legal_version'),
+            'consentido_em' => now(),
+            'ip_address' => $request->ip(),
+            'metadata' => ['lead_id' => $lead->id],
         ]);
 
         $notify->execute($lead);

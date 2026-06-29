@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
     @include('layouts.partials.head')
+    <link rel="manifest" href="{{ route('site.manifest', $imobiliaria->subdominio) }}">
+    <x-analytics />
     @php
         $corPrimaria = \App\Support\TenantBranding::primaryColor($imobiliaria);
     @endphp
@@ -22,6 +24,8 @@
                 </a>
                 <nav class="hidden items-center gap-6 text-sm md:flex">
                     <a href="{{ route('site.imoveis', $imobiliaria->subdominio) }}" class="text-ink-muted transition hover:text-ink">Imóveis</a>
+                    <a href="{{ route('site.sobre', $imobiliaria->subdominio) }}" class="text-ink-muted transition hover:text-ink">Sobre</a>
+                    <a href="{{ route('site.compare', $imobiliaria->subdominio) }}" class="text-ink-muted transition hover:text-ink">Comparar</a>
                     <a href="{{ route('site.contato', $imobiliaria->subdominio) }}" class="text-ink-muted transition hover:text-ink">Contato</a>
                 </nav>
                 <x-ui.hamburger-button

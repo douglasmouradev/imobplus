@@ -69,29 +69,40 @@
 
     <section class="mt-10">
         <x-ui.card>
-            <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Histórico de interações</h2>
+            <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Linha do tempo</h2>
 
-            @if ($lead->interacoes->isNotEmpty())
+            @if ($timeline->isNotEmpty())
                 <ol class="mt-6 space-y-4">
-                    @foreach ($lead->interacoes as $interacao)
+                    @foreach ($timeline as $evento)
                         <li class="border-l-2 border-accent/30 pl-4">
                             <div class="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-                                <x-ui.badge>{{ \App\Enums\LeadInteracaoTipo::from($interacao->tipo)->label() }}</x-ui.badge>
-                                <span>{{ $interacao->realizada_em->format('d/m/Y H:i') }}</span>
-                                @if ($interacao->user)
-                                    <span>· {{ $interacao->user->name }}</span>
+                                <x-ui.badge>{{ $evento['label'] }}</x-ui.badge>
+                                <span>{{ $evento['data']?->format('d/m/Y H:i') }}</span>
+                                @if ($evento['usuario'])
+                                    <span>· {{ $evento['usuario'] }}</span>
                                 @endif
                             </div>
-                            <p class="mt-2 whitespace-pre-line text-sm text-ink">{{ $interacao->conteudo }}</p>
+                            @if (! empty($evento['conteudo']))
+                                <p class="mt-2 text-sm text-ink-muted">{{ $evento['conteudo'] }}</p>
+                            @endif
+                            @if (! empty($evento['url']))
+                                <a href="{{ $evento['url'] }}" class="mt-1 inline-block text-sm text-accent hover:underline">Ver detalhes</a>
+                            @endif
                         </li>
                     @endforeach
                 </ol>
             @else
-                <p class="mt-4 text-sm text-ink-muted">Nenhuma interação registrada ainda.</p>
+                <p class="mt-4 text-sm text-ink-muted">Nenhum evento registrado.</p>
             @endif
+        </x-ui.card>
+    </section>
+
+    <section class="mt-10">
+        <x-ui.card>
+            <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Registrar interação</h2>
 
             @can('update', $lead)
-                <form method="POST" action="{{ route('painel.leads.interacoes.store', $lead) }}" class="mt-8 space-y-4 border-t border-border-subtle pt-6">
+                <form method="POST" action="{{ route('painel.leads.interacoes.store', $lead) }}" class="mt-6 space-y-4">
                     @csrf
                     <x-ui.select name="tipo" label="Tipo">
                         @foreach ($tiposInteracao as $tipo)

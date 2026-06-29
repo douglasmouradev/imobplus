@@ -5,6 +5,8 @@ import { bindLandingPage } from './landing';
 import { bindConfirmDialogs } from './confirm-dialog';
 import { bindKanban } from './kanban';
 import { registerGlobalSearch } from './global-search';
+import { bindLeadPolling } from './lead-polling';
+import { bindCompare } from './compare';
 
 window.Alpine = Alpine;
 
@@ -20,6 +22,8 @@ function bindUi() {
     bindLandingPage();
     bindConfirmDialogs();
     bindKanban();
+    bindLeadPolling();
+    bindCompare();
 }
 
 if (document.readyState === 'loading') {

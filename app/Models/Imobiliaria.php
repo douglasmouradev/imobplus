@@ -19,6 +19,7 @@ class Imobiliaria extends Model
         'slug',
         'subdominio',
         'dominio_custom',
+        'dominio_custom_verified_at',
         'cnpj',
         'telefone',
         'email',
@@ -39,6 +40,7 @@ class Imobiliaria extends Model
             'ativo' => 'boolean',
             'trial_ends_at' => 'datetime',
             'terms_accepted_at' => 'datetime',
+            'dominio_custom_verified_at' => 'datetime',
         ];
     }
 

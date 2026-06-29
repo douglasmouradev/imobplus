@@ -32,6 +32,7 @@ class IntegracaoController extends Controller
         $token = $request->user()->createToken(
             $request->string('token_name')->toString(),
             ['api:read', 'api:write'],
+            now()->addDays((int) config('imobplus.api_token_ttl_days', 365)),
         );
 
         return back()->with([

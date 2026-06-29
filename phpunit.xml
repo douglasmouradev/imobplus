@@ -34,6 +34,7 @@
         <env name="NIGHTWATCH_ENABLED" value="false"/>
         <env name="IMOBPLUS_ENFORCE_SUBSCRIPTION" value="false"/>
         <env name="IMOBPLUS_PROCESS_MEDIA_SYNC" value="true"/>
+        <env name="IMOBPLUS_REQUIRE_DOMAIN_VERIFICATION" value="false"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
     </php>
 </phpunit>

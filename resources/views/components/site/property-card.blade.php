@@ -30,5 +30,6 @@
             <p class="mt-1 text-xs text-ink-muted line-clamp-1">{{ $imovel->endereco['bairro'] ?? $imovel->enderecoCompleto() }}</p>
         @endif
         <p class="ui-stat-value mt-3 text-xl">{{ Money::format($imovel->valor) }}</p>
+        <button type="button" data-compare-add="{{ $imovel->id }}" class="mt-2 text-xs text-accent hover:underline" @click.stop>Comparar</button>
     </div>
 </a>

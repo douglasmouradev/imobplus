@@ -51,13 +51,43 @@ http://localhost:8000/site/alpha-imoveis
 
 | Rota | Descrição |
 |------|-----------|
-| `/painel` | Dashboard (cache + onboarding), imóveis, clientes, leads (kanban paginado), visitas, propostas, contratos, comissões, equipe, integrações (Enterprise) |
+| `/painel` | Dashboard, imóveis, clientes, leads (kanban), relatórios, atividade, importação CSV, visitas, propostas, contratos, comissões, equipe, integrações |
 | `/assinatura` | Planos e billing Stripe |
-| `/site/{subdominio}` | Site público (+ domínio customizado Enterprise) |
+| `/site/{subdominio}` | Site público, comparador, PWA, feed XML portais, página Sobre |
 | `/admin` | Super admin da plataforma (2FA obrigatório) |
-| `/api/v1` | API REST read/write (plano Enterprise, Sanctum) + [docs](/api/docs) |
+| `/api/v1` | API REST imóveis/leads/clientes/visitas (Enterprise) + [docs](/api/docs) |
 | `/health` | Health check (DB, cache, queue, storage) |
 | `/horizon` | Dashboard de filas (super admin + 2FA) |
+
+## Comandos agendados (scheduler)
+
+| Comando | Descrição |
+|---------|-----------|
+| `imob:backup` | Backup SQL diário |
+| `imob:verify-domains` | Verifica DNS de domínios customizados |
+| `imob:send-trial-reminders` | E-mail trial D-3 e D-1 |
+| `imob:send-visita-reminders` | Lembretes de visitas |
+| `imob:send-weekly-summaries` | Resumo semanal para donos/gerentes |
+| `imob:alert-stale-leads` | Alerta leads sem contato (SLA) |
+| `imob:prune-inactive-leads` | Anonimização LGPD de leads perdidos |
+
+## E-mails transacionais
+
+Boas-vindas (signup), convite de equipe, novo lead, falha de pagamento, trial expirando, lembrete de visita, resumo semanal e alerta de lead parado.
+
+### Backup
+
+O comando `imob:backup` tenta nesta ordem: **mysqldump** → **Docker** (`docker compose exec mysql`) → **export PHP**.
+
+No Windows, se `mysqldump` não estiver no PATH:
+
+```env
+IMOBPLUS_MYSQLDUMP_PATH="C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqldump.exe"
+```
+
+Ou suba o MySQL do projeto: `docker compose up -d mysql` (usa backup via Docker automaticamente).
+
+Cada imobiliária expõe `GET /site/{subdominio}/feed.xml` (formato VRSync) para integração com ZAP, Viva Real e similares.
 
 ## Produção
 
@@ -99,6 +129,10 @@ CI executa testes, Pint e build do frontend.
 | `HORIZON_MAIL` | E-mail para alertas de fila (Horizon) |
 | `STRIPE_KEY` / `STRIPE_SECRET` | Chaves da API Stripe (modo test em dev) |
 | `STRIPE_PRICE_*` | Price IDs dos planos (ver abaixo) |
+| `IMOBPLUS_ANALYTICS_ID` | Domínio Plausible (analytics) |
+| `IMOBPLUS_API_TOKEN_TTL_DAYS` | Expiração padrão de tokens API |
+| `IMOBPLUS_REQUIRE_DOMAIN_VERIFICATION` | Exige DNS verificado para domínio custom |
+| `IMOBPLUS_LEAD_SLA_HOURS` | Horas para alerta de lead parado |
 
 ### Stripe (checkout de planos)
 

@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     @include('layouts.partials.head')
+    <x-analytics />
 </head>
 <body>
     @include('layouts.partials.skip-link')
