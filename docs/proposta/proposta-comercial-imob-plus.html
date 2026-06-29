@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposta Comercial — Imob+ · Tdesk Solutions</title>
+  <style>
+    :root {
+      --indigo: #3730a3;
+      --indigo-mid: #4338ca;
+      --indigo-dark: #1e1b4b;
+      --indigo-soft: #eef2ff;
+      --text: #18181f;
+      --muted: #5a5a6e;
+      --border: #dddde8;
+      --paper: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page { size: A4; margin: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 10.5pt;
+      color: var(--text);
+      line-height: 1.62;
+      background: #dddde5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px;
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media print {
+      body { background: white; }
+      .page { margin: 0; page-break-after: always; }
+      .page:last-child { page-break-after: auto; }
+      .no-print { display: none !important; }
+    }
+
+    /* Logo índigo nas páginas internas (converte ciano → índigo) */
+    .logo-indigo {
+      filter: brightness(0) saturate(100%) invert(17%) sepia(90%) saturate(1800%) hue-rotate(218deg) brightness(0.82);
+    }
+
+    /* ── CAPA ── */
+    .cover {
+      min-height: 297mm;
+      display: grid;
+      grid-template-columns: 88mm 1fr;
+    }
+
+    .cover-aside {
+      background: var(--indigo-dark);
+      padding: 48px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-aside::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(99,102,241,0.18) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(67,56,202,0.22) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .cover-aside::after {
+      content: "";
+      position: absolute;
+      bottom: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transform: rotate(30deg);
+      pointer-events: none;
+    }
+
+    .cover-aside-top { position: relative; z-index: 1; }
+
+    .cover-aside .cover-logo {
+      height: 54px;
+      width: auto;
+      display: block;
+      margin-bottom: 48px;
+    }
+
+    .cover-aside-tagline {
+      font-size: 9pt;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.55;
+      max-width: 200px;
+    }
+
+    .cover-aside-bottom {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 20px;
+    }
+
+    .cover-aside-bottom img {
+      height: 36px;
+      opacity: 0.55;
+      margin-bottom: 12px;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+
+    .cover-aside-bottom p {
+      font-size: 7.5pt;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.5;
+    }
+
+    .cover-main {
+      padding: 56px 48px 48px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cover-eyebrow {
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      margin-bottom: 24px;
+    }
+
+    .cover-main h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 42pt;
+      font-weight: 400;
+      color: var(--indigo-dark);
+      line-height: 1;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .cover-main h1 sup {
+      font-size: 0.45em;
+      font-weight: 400;
+      color: var(--indigo-mid);
+      vertical-align: super;
+      letter-spacing: 0;
+    }
+
+    .cover-desc {
+      font-size: 11pt;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 340px;
+      margin-bottom: 52px;
+      padding-left: 16px;
+      border-left: 3px solid var(--indigo-soft);
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .cover-meta > div {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .cover-meta > div:nth-child(2n) { border-right: none; }
+    .cover-meta > div:nth-last-child(-n+2) { border-bottom: none; }
+
+    .cover-meta dt {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .cover-meta dd {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ── Páginas internas ── */
+    .inner { padding: 40px 52px 52px; }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .doc-header-bar {
+      width: 3px;
+      height: 28px;
+      background: var(--indigo);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .doc-header img { height: 24px; }
+
+    .doc-header .ref {
+      font-size: 7.5pt;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.55;
+    }
+
+    h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15pt;
+      font-weight: 400;
+      color: var(--indigo-dark);
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 10pt;
+      font-weight: 600;
+      color: var(--indigo);
+      margin: 20px 0 7px;
+    }
+
+    p { margin-bottom: 10px; }
+
+    .salutation { margin-bottom: 12px; }
+
+    .signature-block {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .signature-block .company {
+      font-weight: 600;
+      color: var(--indigo-dark);
+      margin-bottom: 2px;
+    }
+
+    .signature-block .contact {
+      font-size: 9pt;
+      color: var(--muted);
+    }
+
+    ul, ol { margin: 6px 0 12px 18px; font-size: 10pt; }
+    li { margin-bottom: 4px; }
+    li::marker { color: var(--indigo); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 9.5pt;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--indigo-dark);
+      padding: 7px 11px;
+      border-bottom: 2px solid var(--indigo);
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .scope-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      columns: 2;
+      column-gap: 28px;
+    }
+
+    .scope-list li {
+      break-inside: avoid;
+      padding: 9px 0 9px 12px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      font-size: 9pt;
+    }
+
+    .scope-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 15px;
+      width: 4px;
+      height: 4px;
+      background: var(--indigo);
+    }
+
+    .scope-list li strong {
+      display: block;
+      font-size: 9.5pt;
+      color: var(--indigo-dark);
+      margin-bottom: 2px;
+    }
+
+    .note {
+      font-size: 8.5pt;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .investment-total {
+      margin: 16px 0 20px;
+      padding: 20px 24px;
+      background: var(--indigo-soft);
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .investment-total .value {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 24pt;
+      font-weight: 400;
+      color: var(--indigo-dark);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .investment-total .caption {
+      font-size: 9pt;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .closing { margin-top: 24px; font-size: 10pt; }
+
+    .page-num {
+      position: absolute;
+      bottom: 26px;
+      right: 52px;
+      font-size: 7.5pt;
+      color: var(--muted);
+    }
+
+    .page-footer-line {
+      position: absolute;
+      bottom: 40px;
+      left: 52px;
+      right: 52px;
+      border-top: 1px solid var(--border);
+    }
+
+    .page-footer-text {
+      position: absolute;
+      bottom: 26px;
+      left: 52px;
+      font-size: 7pt;
+      color: var(--muted);
+    }
+
+    .print-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--indigo);
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      font-size: 9pt;
+      font-weight: 500;
+      cursor: pointer;
+      z-index: 100;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">Salvar como PDF</button>
+
+<!-- CAPA -->
+<div class="page">
+  <div class="cover">
+    <aside class="cover-aside">
+      <div class="cover-aside-top">
+        <img src="assets/logo-tdesk-white.png" alt="Tdesk Solutions" class="cover-logo">
+        <p class="cover-aside-tagline">
+          Desenvolvimento de software sob medida para negócios que precisam de sistema próprio, sem enrolação.
+        </p>
+      </div>
+      <div class="cover-aside-bottom">
+        <img src="assets/logo-tdesk-icon.png" alt="">
+        <p>tdesksolutions.com.br<br>comercial@tdesksolutions.com.br<br>(71) 99708-7082</p>
+      </div>
+    </aside>
+
+    <div class="cover-main">
+      <div class="cover-eyebrow">Proposta comercial</div>
+      <h1>Imob<sup>+</sup></h1>
+      <p class="cover-desc">
+        Sistema de gestão para imobiliárias — painel administrativo,
+        site público por empresa e cobrança por assinatura.
+      </p>
+
+      <dl class="cover-meta">
+        <div>
+          <dt>Destinatário</dt>
+          <dd>A definir</dd>
+        </div>
+        <div>
+          <dt>Referência</dt>
+          <dd>TDESK-2026/06-001</dd>
+        </div>
+        <div>
+          <dt>Data</dt>
+          <dd>26 de junho de 2026</dd>
+        </div>
+        <div>
+          <dt>Validade</dt>
+          <dd>30 dias corridos</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<!-- CARTA + CONTEXTO -->
+<div class="page">
+  <div class="inner">
+    <div class="doc-header">
+      <div class="doc-header-left">
+        <div class="doc-header-bar"></div>
+        <img src="assets/logo-tdesk-full.png" alt="Tdesk Solutions" class="logo-indigo">
+      </div>
+      <div class="ref">TDESK-2026/06-001<br>Imob+</div>
+    </div>
+
+    <p class="salutation">Prezado(a),</p>
+
+    <p>
+      Segue nossa proposta para o desenvolvimento do <strong>Imob+</strong>, plataforma web
+      voltada a imobiliárias que precisam organizar imóveis, clientes e leads em um só lugar —
+      com site próprio para captação e cobrança mensal via assinatura.
+    </p>
+    <p>
+      O projeto foi pensado para operar no modelo <em>multi-tenant</em>: cada imobiliária
+      cadastrada tem seu ambiente separado, com dados isolados, sem interferir nas demais.
+      Isso permite escalar a plataforma para vários clientes sem precisar de uma instalação
+      diferente para cada um.
+    </p>
+    <p>
+      Abaixo detalhamos o que está incluído, como pretendemos executar o trabalho,
+      prazos e valores. Qualquer dúvida, estamos à disposição para conversar antes
+      de fechar qualquer ponto.
+    </p>
+
+    <h2>O que o sistema resolve</h2>
+
+    <p>
+      Na prática, a maioria das imobiliárias menores acaba usando planilha para imóveis,
+      WhatsApp para leads e um site desatualizado — ou sem site nenhum. O Imob+ junta
+      essas partes: o corretor cadastra o imóvel no painel, publica com um clique,
+      o visitante encontra no site da imobiliária e o lead cai direto no funil de vendas.
+    </p>
+
+    <p>Quem vai usar o sistema:</p>
+
+    <table>
+      <thead>
+        <tr><th>Perfil</th><th>O que faz</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Administrador da plataforma</td>
+          <td>Cadastra imobiliárias, define planos e acompanha o uso geral do sistema.</td>
+        </tr>
+        <tr>
+          <td>Dono da imobiliária</td>
+          <td>Acesso completo: imóveis, clientes, leads, equipe e assinatura.</td>
+        </tr>
+        <tr>
+          <td>Gerente</td>
+          <td>Opera o dia a dia e enxerga toda a equipe.</td>
+        </tr>
+        <tr>
+          <td>Corretor</td>
+          <td>Vê apenas os próprios leads, clientes e imóveis — sem acesso ao que não é dele.</td>
+        </tr>
+        <tr>
+          <td>Visitante do site</td>
+          <td>Navega pelos imóveis publicados e envia mensagem pelo formulário de contato.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-footer-line"></div>
+    <span class="page-footer-text">Tdesk Solutions · Documento confidencial</span>
+    <span class="page-num">2</span>
+  </div>
+</div>
+
+<!-- ESCOPO -->
+<div class="page">
+  <div class="inner">
+    <div class="doc-header">
+      <div class="doc-header-left">
+        <div class="doc-header-bar"></div>
+        <img src="assets/logo-tdesk-full.png" alt="Tdesk Solutions" class="logo-indigo">
+      </div>
+      <div class="ref">TDESK-2026/06-001<br>Imob+</div>
+    </div>
+
+    <h2>Escopo do trabalho</h2>
+
+    <p>Tudo o que está listado abaixo faz parte desta proposta:</p>
+
+    <ul class="scope-list">
+      <li>
+        <strong>Painel de imóveis</strong>
+        Cadastro com fotos, características, status (rascunho/publicado), venda ou locação.
+        Fotos ficam privadas até o imóvel ser publicado.
+      </li>
+      <li>
+        <strong>Clientes</strong>
+        Registro de compradores e locatários, com vínculo ao corretor responsável.
+      </li>
+      <li>
+        <strong>Leads</strong>
+        Funil em kanban por estágio, histórico de interações, conversão em cliente
+        e aviso por e-mail quando chega contato novo.
+      </li>
+      <li>
+        <strong>Site público</strong>
+        Cada imobiliária com endereço próprio (subdomínio), vitrine de imóveis,
+        página de contato, SEO básico e mapa do site.
+      </li>
+      <li>
+        <strong>Assinatura</strong>
+        Planos com período de teste configurável, checkout e portal do cliente via Stripe.
+      </li>
+      <li>
+        <strong>Equipe</strong>
+        Convite de usuários, perfis de dono, gerente e corretor, autenticação em dois fatores.
+      </li>
+      <li>
+        <strong>Administração geral</strong>
+        Painel para quem opera a plataforma: imobiliárias, planos e indicadores.
+      </li>
+      <li>
+        <strong>Privacidade (LGPD)</strong>
+        Exportação de dados, anonimização, exclusão de conta e páginas de termos/privacidade.
+      </li>
+    </ul>
+
+    <h3>Segurança</h3>
+    <p>
+      Isolamento de dados entre imobiliárias, verificação de e-mail no cadastro,
+      limite de tentativas em login e formulários, proteção anti-spam no contato público,
+      senha com reset vinculado à imobiliária e registro de auditoria das ações principais.
+    </p>
+
+    <h3>O que não está incluso</h3>
+    <p>
+      Hospedagem, domínio e certificado SSL ficam por conta do contratante — orientamos
+      na configuração. Integrações com portais como ZAP Imóveis e Viva Real, aplicativo
+      mobile e treinamento presencial podem ser contratados à parte, se necessário.
+    </p>
+
+    <div class="page-footer-line"></div>
+    <span class="page-footer-text">Tdesk Solutions · Documento confidencial</span>
+    <span class="page-num">3</span>
+  </div>
+</div>
+
+<!-- TECNOLOGIA + CRONOGRAMA -->
+<div class="page">
+  <div class="inner">
+    <div class="doc-header">
+      <div class="doc-header-left">
+        <div class="doc-header-bar"></div>
+        <img src="assets/logo-tdesk-full.png" alt="Tdesk Solutions" class="logo-indigo">
+      </div>
+      <div class="ref">TDESK-2026/06-001<br>Imob+</div>
+    </div>
+
+    <h2>Tecnologia e entrega</h2>
+
+    <p>
+      O sistema será desenvolvido em PHP com Laravel, banco MySQL, interface em Blade
+      com Tailwind CSS, e pagamentos pelo Stripe (via Laravel Cashier). Inclui testes
+      automatizados para os fluxos críticos.
+    </p>
+
+    <p>Ao final do projeto, o contratante recebe:</p>
+    <ul>
+      <li>Código-fonte em repositório Git, com histórico de versões;</li>
+      <li>Aplicação web responsiva (painel, site público e área administrativa);</li>
+      <li>Scripts de banco de dados para instalação em produção;</li>
+      <li>Documentação de instalação, variáveis de ambiente e publicação;</li>
+      <li>Configuração inicial dos planos no Stripe (ambiente de testes e produção).</li>
+    </ul>
+
+    <h2>Prazo de execução</h2>
+
+    <p>
+      Estimamos <strong>14 semanas</strong> de calendário, trabalhando em ciclos quinzenais
+      com demonstração do que foi feito. O prazo começa a contar após assinatura do contrato
+      e recebimento da primeira parcela.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Etapa</th><th>Entrega</th><th>Prazo</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Base do sistema: cadastro de imobiliárias, login, perfis e isolamento de dados</td>
+          <td>Sem. 1–3</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Imóveis, clientes, leads e gestão de equipe</td>
+          <td>Sem. 4–7</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Site público, captação de leads e notificações</td>
+          <td>Sem. 8–10</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Cobrança, administração da plataforma e LGPD</td>
+          <td>Sem. 11–12</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Testes finais, ajustes e publicação em produção</td>
+          <td>Sem. 13–14</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note">
+      Atrasos na liberação de acessos (Stripe, domínio, hospedagem) ou na aprovação
+      de entregas podem empurrar o cronograma proporcionalmente.
+    </p>
+
+    <div class="page-footer-line"></div>
+    <span class="page-footer-text">Tdesk Solutions · Documento confidencial</span>
+    <span class="page-num">4</span>
+  </div>
+</div>
+
+<!-- INVESTIMENTO + CONDIÇÕES -->
+<div class="page">
+  <div class="inner">
+    <div class="doc-header">
+      <div class="doc-header-left">
+        <div class="doc-header-bar"></div>
+        <img src="assets/logo-tdesk-full.png" alt="Tdesk Solutions" class="logo-indigo">
+      </div>
+      <div class="ref">TDESK-2026/06-001<br>Imob+</div>
+    </div>
+
+    <h2>Investimento</h2>
+
+    <div class="investment-total">
+      <div class="value">R$ 48.000,00</div>
+      <div class="caption">
+        Valor total para desenvolvimento conforme escopo acima.<br>
+        <em>Quarenta e oito mil reais.</em>
+      </div>
+    </div>
+
+    <h3>Forma de pagamento</h3>
+
+    <table>
+      <thead>
+        <tr><th>Parcela</th><th>Quando</th><th>Valor</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>30% na assinatura</td>
+          <td>Início do projeto</td>
+          <td>R$ 14.400,00</td>
+        </tr>
+        <tr>
+          <td>40% na entrega parcial</td>
+          <td>Com imóveis, clientes, leads e equipe funcionando</td>
+          <td>R$ 19.200,00</td>
+        </tr>
+        <tr>
+          <td>30% na conclusão</td>
+          <td>Após homologação e publicação em produção</td>
+          <td>R$ 14.400,00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Condições</h2>
+
+    <ul>
+      <li>Proposta válida por 30 dias a partir da data deste documento.</li>
+      <li>O código-fonte passa a ser do contratante após a quitação integral.</li>
+      <li>Garantia de 90 dias para correção de defeitos no que foi entregue neste escopo.</li>
+      <li>Mudanças fora do escopo serão orçadas separadamente, com novo prazo se necessário.</li>
+      <li>Reuniões de acompanhamento a cada duas semanas, por videoconferência.</li>
+    </ul>
+
+    <h3>Manutenção após a entrega (opcional)</h3>
+
+    <table>
+      <thead>
+        <tr><th>Modalidade</th><th>Descrição</th><th>Mensal</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Básica</td>
+          <td>Correções urgentes, até 4 horas/mês</td>
+          <td>R$ 1.200,00</td>
+        </tr>
+        <tr>
+          <td>Completa</td>
+          <td>Básica + pequenas melhorias, até 12 horas/mês, resposta em até 24h</td>
+          <td>R$ 2.800,00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="closing">
+      Se estiver de acordo, nos avise por e-mail que enviamos o contrato
+      e marcamos a primeira reunião para alinhar os detalhes práticos.
+    </p>
+
+    <div class="signature-block">
+      <p class="company">Tdesk Solutions</p>
+      <p class="contact">comercial@tdesksolutions.com.br · tdesksolutions.com.br · (71) 99708-7082</p>
+    </div>
+
+    <div class="page-footer-line"></div>
+    <span class="page-footer-text">Tdesk Solutions · Documento confidencial</span>
+    <span class="page-num">5</span>
+  </div>
+</div>
+
+</body>
+</html>

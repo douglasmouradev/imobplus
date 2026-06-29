@@ -1,0 +1,19 @@
+{
+    "name": "Imob+",
+    "short_name": "Imob+",
+    "icons": [
+        {
+            "src": "/images/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png"
+        },
+        {
+            "src": "/images/favicon-32x32.png",
+            "sizes": "32x32",
+            "type": "image/png"
+        }
+    ],
+    "theme_color": "#1a1f1e",
+    "background_color": "#f7f6f3",
+    "display": "standalone"
+}
