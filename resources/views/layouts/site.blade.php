@@ -79,5 +79,11 @@
     </x-mobile-menu-overlay>
 
     <x-cookie-consent />
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(@json(route('site.sw', $imobiliaria->subdominio)), { scope: '/' }).catch(() => {});
+        }
+    </script>
+    @include('layouts.partials.ai-widget')
 </body>
 </html>

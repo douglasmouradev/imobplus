@@ -33,6 +33,23 @@
         </x-ui.card>
     </div>
 
+    <x-ui.section title="Funil de ativação" class="mt-10">
+        <div class="space-y-4">
+            @php $maxFunnel = max(1, collect($activationFunnel)->max('total') ?? 1); @endphp
+            @foreach ($activationFunnel as $step)
+                <div>
+                    <div class="flex items-center justify-between text-sm">
+                        <span>{{ $step['etapa'] }}</span>
+                        <span class="text-ink-muted">{{ $step['total'] }}</span>
+                    </div>
+                    <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-surface">
+                        <div class="h-full rounded-full bg-accent" style="width: {{ ($step['total'] / $maxFunnel) * 100 }}%"></div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </x-ui.section>
+
     <div class="mt-10 grid gap-8 lg:grid-cols-3">
         <section class="ui-card overflow-hidden p-0 lg:col-span-2">
             <div class="ui-card-header flex items-center justify-between">

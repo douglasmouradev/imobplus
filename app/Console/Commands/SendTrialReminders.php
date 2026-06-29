@@ -27,7 +27,8 @@ class SendTrialReminders extends Command
                     $owners = User::query()
                         ->where('imobiliaria_id', $imobiliaria->id)
                         ->whereHas('roles', fn ($q) => $q->where('name', 'dono'))
-                        ->get();
+                        ->get()
+                        ->filter(fn (User $u) => \App\Support\NotificationPreferences::wants($u, 'trial_reminder'));
 
                     Notification::send($owners, new TrialExpiringNotification($imobiliaria, $days));
                     $sent += $owners->count();

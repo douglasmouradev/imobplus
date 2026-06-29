@@ -46,5 +46,6 @@
     </x-mobile-menu-overlay>
 
     <x-ui.confirm-dialog />
+    @include('layouts.partials.ai-widget')
 </body>
 </html>

@@ -24,13 +24,57 @@ class DashboardController extends Controller
         $imobiliaria = $user->imobiliaria;
         $ttl = (int) config('imobplus.dashboard_cache_ttl', 60);
 
-        $data = Cache::remember(
+        $cached = Cache::remember(
             DashboardCache::key($imobiliaria->id, $user->id),
             $ttl,
-            fn () => $this->buildMetrics($user, $imobiliaria),
+            fn () => $this->buildCacheableMetrics($user, $imobiliaria),
         );
 
-        return view('painel.dashboard', $data);
+        return view('painel.dashboard', $this->presentMetrics($cached, $user));
+    }
+
+    /**
+     * Dados serializáveis para cache (sem Collections nem modelos Eloquent).
+     *
+     * @return array<string, mixed>
+     */
+    private function buildCacheableMetrics(User $user, $imobiliaria): array
+    {
+        $metrics = $this->buildMetrics($user, $imobiliaria);
+
+        return [
+            'imoveisAtivos' => $metrics['imoveisAtivos'],
+            'imoveisTotal' => $metrics['imoveisTotal'],
+            'leadsAbertos' => $metrics['leadsAbertos'],
+            'clientesTotal' => $metrics['clientesTotal'],
+            'funilLeads' => $metrics['funilLeads']->all(),
+            'maxFunil' => $metrics['maxFunil'],
+            'leadsPorOrigem' => $metrics['leadsPorOrigem']->all(),
+            'imoveisPorStatus' => $metrics['imoveisPorStatus']->all(),
+            'alertasPlano' => $metrics['alertasPlano'],
+            'onboarding' => $metrics['onboarding'],
+            'onboardingProgress' => $metrics['onboardingProgress'],
+        ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $cached
+     * @return array<string, mixed>
+     */
+    private function presentMetrics(array $cached, User $user): array
+    {
+        return [
+            ...$cached,
+            'funilLeads' => collect($cached['funilLeads'] ?? []),
+            'leadsPorOrigem' => collect($cached['leadsPorOrigem'] ?? []),
+            'imoveisPorStatus' => collect($cached['imoveisPorStatus'] ?? []),
+            'estagios' => LeadEstagio::cases(),
+            'recentes' => CorretorVisibility::scope(Imovel::query(), $user)
+                ->with(['corretor', 'fotos'])
+                ->latest()
+                ->limit(5)
+                ->get(),
+        ];
     }
 
     /**

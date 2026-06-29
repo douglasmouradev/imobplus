@@ -67,6 +67,50 @@
         @endif
     </div>
 
+    @if (\App\Services\Ai\AiAssistantService::isAvailable())
+        <x-ui.card class="mt-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Assistente de IA</h2>
+                    <p class="mt-1 text-sm text-ink-muted">Sugestão de mensagem e score de engajamento para este lead.</p>
+                </div>
+                <button
+                    type="button"
+                    data-ai-lead-sugestao
+                    data-url="{{ route('assistente.leads.sugestao', $lead) }}"
+                    class="rounded-lg border border-accent/30 bg-accent/5 px-4 py-2 text-sm font-medium text-accent hover:bg-accent/10"
+                >
+                    Analisar lead com IA
+                </button>
+            </div>
+            <div id="ai-lead-sugestao-result" class="mt-4 hidden rounded-lg bg-surface p-4"></div>
+        </x-ui.card>
+    @endif
+
+    @if ($lead->telefone)
+        <x-ui.card class="mt-6" data-lead-whatsapp data-send-url="{{ route('painel.leads.whatsapp', $lead) }}">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">WhatsApp</h2>
+                    <p class="mt-1 text-sm text-ink-muted">
+                        @if ($whatsappApiEnabled)
+                            Envio via API Evolution configurada. Caso falhe, abre o link do WhatsApp.
+                        @else
+                            Registra interação e abre conversa no WhatsApp Web.
+                        @endif
+                    </p>
+                </div>
+                @if ($whatsappUrl)
+                    <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="text-sm font-medium text-accent hover:underline">Abrir chat</a>
+                @endif
+            </div>
+            <div class="mt-4 space-y-3">
+                <textarea name="mensagem" rows="4" class="ui-input w-full" placeholder="Mensagem para o lead…">{{ old('mensagem', $lead->imobiliaria?->config('mensagem_whatsapp')) }}</textarea>
+                <x-ui.button type="button" data-whatsapp-send size="sm">Enviar WhatsApp</x-ui.button>
+            </div>
+        </x-ui.card>
+    @endif
+
     <section class="mt-10">
         <x-ui.card>
             <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Linha do tempo</h2>

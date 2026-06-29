@@ -103,5 +103,6 @@
 
     <x-cookie-consent />
     <x-ui.confirm-dialog />
+    @include('layouts.partials.ai-widget')
 </body>
 </html>

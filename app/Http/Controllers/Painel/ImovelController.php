@@ -12,7 +12,9 @@ use App\Http\Requests\Imoveis\StoreImovelRequest;
 use App\Http\Requests\Imoveis\UpdateImovelRequest;
 use App\Models\Imovel;
 use App\Models\ImovelFoto;
+use App\Models\SavedSearch;
 use App\Models\User;
+use App\Services\Search\ImovelSearchService;
 use App\Services\TenantContext;
 use App\Support\AuditLogger;
 use App\Support\CorretorVisibility;
@@ -25,28 +27,28 @@ use Illuminate\View\View;
 
 class ImovelController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, ImovelSearchService $search): View
     {
         $this->authorize('viewAny', Imovel::class);
-        $imoveis = CorretorVisibility::scope(Imovel::query(), $request->user())
+
+        $filtros = $request->only(['q', 'finalidade', 'status', 'tipo', 'valor_min', 'valor_max', 'quartos_min', 'cidade', 'bairro', 'publicado', 'corretor_id']);
+
+        $imoveis = $search->query($request->user(), $filtros)
             ->with(['corretor', 'fotos'])
-            ->when($request->filled('q'), function ($query) use ($request) {
-                $term = '%'.$request->string('q').'%';
-                $query->where(function ($q) use ($term) {
-                    $q->where('titulo', 'like', $term)
-                        ->orWhere('descricao', 'like', $term);
-                });
-            })
-            ->when($request->filled('finalidade'), fn ($q) => $q->where('finalidade', $request->string('finalidade')))
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')))
             ->when($request->filled('corretor_id'), fn ($q) => $q->where('corretor_id', $request->integer('corretor_id')))
-            ->latest()
             ->paginate(12)
             ->withQueryString();
 
         return view('painel.imoveis.index', [
             'imoveis' => $imoveis,
             'corretores' => $this->corretores(),
+            'savedSearches' => SavedSearch::query()
+                ->where('user_id', $request->user()->id)
+                ->where('tipo', 'imoveis')
+                ->latest()
+                ->limit(10)
+                ->get(),
+            'filtros' => $filtros,
         ]);
     }
 

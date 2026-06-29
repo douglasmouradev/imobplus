@@ -9,6 +9,9 @@
             <a href="{{ route('painel.visitas.index') }}" class="text-sm text-ink-muted">← Visitas</a>
             <h1>{{ $visita->agendada_para->format('d/m/Y \à\s H:i') }}</h1>
             <x-ui.badge :variant="$visita->status->badgeVariant()" class="mt-3">{{ $visita->status->label() }}</x-ui.badge>
+            <div class="mt-4">
+                <x-ui.button :href="route('painel.visitas.ics', $visita)" variant="secondary" size="sm">Adicionar ao calendário (.ics)</x-ui.button>
+            </div>
         </div>
         @can('delete', $visita)
             <form method="POST" action="{{ route('painel.visitas.destroy', $visita) }}" data-confirm="Remover esta visita?">

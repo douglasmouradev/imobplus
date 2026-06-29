@@ -80,6 +80,28 @@
         </x-ui.card>
 
         <x-ui.card class="p-6 md:col-span-2">
+            <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Saúde do tenant</h2>
+            <div class="mt-4 grid gap-4 sm:grid-cols-4">
+                <div class="rounded-lg bg-surface p-4">
+                    <p class="ui-stat-value text-2xl @if ($health['score'] < 50) text-danger @elseif ($health['score'] < 80) text-amber-600 @else text-accent @endif">{{ $health['score'] }}</p>
+                    <p class="text-sm text-ink-muted">Score de saúde</p>
+                </div>
+                <div class="rounded-lg bg-surface p-4">
+                    <p class="ui-stat-value text-2xl">{{ $health['leads_sem_resposta'] }}</p>
+                    <p class="text-sm text-ink-muted">Leads sem resposta</p>
+                </div>
+                <div class="rounded-lg bg-surface p-4">
+                    <p class="ui-stat-value text-2xl">{{ $health['ai_requests_30d'] }}</p>
+                    <p class="text-sm text-ink-muted">Requisições IA (30d)</p>
+                </div>
+                <div class="rounded-lg bg-surface p-4">
+                    <p class="text-sm font-medium">{{ $health['ultimo_login']?->diffForHumans() ?? 'Nunca' }}</p>
+                    <p class="text-sm text-ink-muted">Último login</p>
+                </div>
+            </div>
+        </x-ui.card>
+
+        <x-ui.card class="p-6 md:col-span-2">
             <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Uso da plataforma</h2>
             <div class="mt-4 grid gap-4 sm:grid-cols-3">
                 <div class="rounded-lg bg-surface p-4">

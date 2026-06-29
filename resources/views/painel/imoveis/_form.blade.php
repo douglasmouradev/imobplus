@@ -57,6 +57,18 @@
                 rows="5"
                 placeholder="Descreva os diferenciais do imóvel…"
             >{{ old('descricao', $imovel?->descricao) }}</x-ui.textarea>
+            @if (\App\Services\Ai\AiAssistantService::isAvailable())
+                <div class="sm:col-span-2">
+                    <button
+                        type="button"
+                        data-ai-imovel-descricao
+                        data-url="{{ $imovel ? route('assistente.imoveis.descricao', $imovel) : route('assistente.descricao-imovel') }}"
+                        class="text-sm font-medium text-accent hover:underline"
+                    >
+                        ✨ Gerar descrição com IA
+                    </button>
+                </div>
+            @endif
         </div>
     </x-ui.section>
 
@@ -103,6 +115,9 @@
             <x-ui.input type="text" name="bairro" label="Bairro" value="{{ old('bairro', $endereco['bairro'] ?? '') }}" required />
             <x-ui.input type="text" name="cidade" label="Cidade" value="{{ old('cidade', $endereco['cidade'] ?? '') }}" required />
             <x-ui.input type="text" name="uf" label="UF" value="{{ old('uf', $endereco['uf'] ?? '') }}" required maxlength="2" class="uppercase" />
+            <x-ui.input type="text" name="latitude" label="Latitude" value="{{ old('latitude', $imovel?->latitude) }}" placeholder="-23.5505" inputmode="decimal" />
+            <x-ui.input type="text" name="longitude" label="Longitude" value="{{ old('longitude', $imovel?->longitude) }}" placeholder="-46.6333" inputmode="decimal" />
+            <p class="sm:col-span-2 text-xs text-ink-muted">Coordenadas opcionais para exibir o imóvel no mapa do site.</p>
         </div>
     </x-ui.section>
 

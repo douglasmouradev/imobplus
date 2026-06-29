@@ -7,9 +7,9 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
-use Laravel\Fortify\Contracts\SendsPasswordResetLinks;
+use Laravel\Fortify\Fortify;
 
-class SendPasswordResetLink implements SendsPasswordResetLinks
+class SendPasswordResetLink
 {
     public function sendResetLink(Request $request): string
     {

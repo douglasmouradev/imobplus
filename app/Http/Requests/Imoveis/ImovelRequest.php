@@ -55,6 +55,8 @@ abstract class ImovelRequest extends FormRequest
             'bairro' => ['required', 'string', 'max:100'],
             'cidade' => ['required', 'string', 'max:100'],
             'uf' => ['required', 'string', 'size:2'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'caracteristicas' => ['nullable', 'array'],
             'caracteristicas.*' => ['string', Rule::in(array_keys(ImovelCaracteristicas::opcoes()))],
             'fotos' => ['nullable', 'array', 'max:20'],
@@ -128,6 +130,8 @@ abstract class ImovelRequest extends FormRequest
             ],
             'cidade' => $this->string('cidade')->toString(),
             'bairro' => $this->string('bairro')->toString(),
+            'latitude' => $this->input('latitude'),
+            'longitude' => $this->input('longitude'),
             'caracteristicas' => [
                 'itens' => array_values($this->input('caracteristicas', [])),
                 'valor_condominio' => $this->input('valor_condominio'),

@@ -36,7 +36,8 @@ class AlertStaleLeads extends Command
                         }
                     })
                     ->get()
-                    ->unique('id');
+                    ->unique('id')
+                    ->filter(fn (User $u) => \App\Support\NotificationPreferences::wants($u, 'stale_lead'));
 
                 Notification::send($recipients, new StaleLeadNotification($lead, $hours));
                 $sent += $recipients->count();

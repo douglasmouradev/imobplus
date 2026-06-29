@@ -3,8 +3,14 @@
 <head>
     @include('layouts.partials.head')
     <x-analytics />
+    <link rel="manifest" href="{{ route('painel.manifest') }}">
 </head>
-<body>
+<body
+    data-page-context="painel"
+    data-push-enabled
+    data-push-key-url="{{ route('painel.push.public-key') }}"
+    data-push-subscribe-url="{{ route('painel.push.subscribe') }}"
+>
     @include('layouts.partials.skip-link')
     @if (session('impersonator_id'))
         <div class="border-b border-amber-200 bg-amber-50 px-4 py-3 sm:px-6">
@@ -57,6 +63,12 @@
                         </p>
                     </div>
                 @endif
+                <div id="push-permission-banner" class="ui-alert mb-6 hidden border-accent/20 bg-accent/5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <p class="text-sm text-ink">Ative notificações para receber alertas de novos leads.</p>
+                        <button type="button" data-push-enable class="rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-white">Ativar</button>
+                    </div>
+                </div>
                 @yield('content')
             </main>
         </div>
@@ -76,5 +88,11 @@
 
     <x-cookie-consent />
     <x-ui.confirm-dialog />
+    @include('layouts.partials.ai-widget')
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(@json(route('painel.sw')), { scope: '/painel/' }).catch(() => {});
+        }
+    </script>
 </body>
 </html>

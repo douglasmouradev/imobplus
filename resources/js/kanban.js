@@ -112,4 +112,27 @@ export function bindKanban() {
             }
         });
     });
+
+    document.addEventListener('kanban:refresh', (event) => {
+        const updates = event.detail ?? [];
+        const root = document.querySelector('[data-kanban]');
+
+        if (! root) {
+            return;
+        }
+
+        updates.forEach((lead) => {
+            const card = root.querySelector(`[data-lead-id="${lead.id}"]`);
+
+            if (! card) {
+                return;
+            }
+
+            const targetList = root.querySelector(`[data-estagio="${lead.estagio}"] [data-kanban-list]`);
+
+            if (targetList && card.parentElement !== targetList) {
+                targetList.prepend(card);
+            }
+        });
+    });
 }

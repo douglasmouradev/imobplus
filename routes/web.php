@@ -39,6 +39,25 @@ Route::get('/privacidade', [LegalController::class, 'privacidade'])->name('legal
 Route::get('/cookies', [LegalController::class, 'cookies'])->name('legal.cookies');
 Route::get('/dados-pessoais', [LegalController::class, 'titular'])->name('legal.titular');
 
+Route::prefix('assistente')->name('assistente.')->group(function () {
+    Route::get('historico', [\App\Http\Controllers\Painel\AiAssistantController::class, 'history'])->name('historico');
+    Route::post('chat', [\App\Http\Controllers\Painel\AiAssistantController::class, 'chat'])
+        ->middleware('throttle:ai-assistant')
+        ->name('chat');
+});
+
+Route::middleware(['auth', 'verified', 'tenant', 'subscribed', 'tenant.2fa'])->group(function () {
+    Route::post('assistente/descricao-imovel', [\App\Http\Controllers\Painel\AiAssistantController::class, 'imovelDescription'])
+        ->middleware('throttle:ai-assistant')
+        ->name('assistente.descricao-imovel');
+    Route::post('assistente/imoveis/{imovel}/descricao', [\App\Http\Controllers\Painel\AiAssistantController::class, 'imovelDescriptionFromModel'])
+        ->middleware('throttle:ai-assistant')
+        ->name('assistente.imoveis.descricao');
+    Route::post('assistente/leads/{lead}/sugestao', [\App\Http\Controllers\Painel\AiAssistantController::class, 'leadSuggestion'])
+        ->middleware('throttle:ai-assistant')
+        ->name('assistente.leads.sugestao');
+});
+
 Route::middleware('guest')->group(function () {
     Route::get('/cadastro', [SignupController::class, 'create'])->name('onboarding.signup');
     Route::post('/cadastro', [SignupController::class, 'store'])
@@ -61,6 +80,8 @@ Route::prefix('site/{subdominio}')
         Route::get('/sitemap.xml', [PublicSiteController::class, 'sitemap'])->name('sitemap');
         Route::get('/feed.xml', \App\Http\Controllers\Site\PortalFeedController::class)->name('feed');
         Route::get('/manifest.json', [\App\Http\Controllers\Site\PwaController::class, 'manifest'])->name('manifest');
+        Route::get('/sw.js', [\App\Http\Controllers\Site\PwaController::class, 'serviceWorker'])->name('sw');
+        Route::get('/mapa/dados.json', \App\Http\Controllers\Site\MapDataController::class)->name('map.data');
         Route::get('/comparar', [\App\Http\Controllers\Site\CompareController::class, 'index'])->name('compare');
         Route::get('/sobre', [PublicSiteController::class, 'sobre'])->name('sobre');
         Route::get('/robots.txt', [PublicSiteController::class, 'robots'])->name('robots');
@@ -78,10 +99,20 @@ Route::middleware(['auth', 'verified', 'tenant'])->prefix('assinatura')->name('b
     Route::get('/portal', [SubscriptionController::class, 'portal'])->name('portal');
 });
 
+Route::post('webhooks/whatsapp/evolution', [\App\Http\Controllers\Webhooks\WhatsAppWebhookController::class, 'evolution'])
+    ->middleware('throttle:60,1')
+    ->name('webhooks.whatsapp.evolution');
+
 Route::middleware(['auth', 'verified', 'tenant', 'subscribed', 'tenant.2fa'])->prefix('painel')->name('painel.')->group(function () {
+    Route::get('/manifest.json', [\App\Http\Controllers\Painel\PainelPwaController::class, 'manifest'])->name('manifest');
+    Route::get('/sw.js', [\App\Http\Controllers\Painel\PainelPwaController::class, 'serviceWorker'])->name('sw');
     Route::get('/', PainelDashboardController::class)->name('dashboard');
     Route::get('/busca', \App\Http\Controllers\Painel\SearchController::class)->name('search');
     Route::get('/leads/polling', \App\Http\Controllers\Painel\LeadPollingController::class)->name('leads.polling');
+    Route::post('leads/{lead}/whatsapp', [\App\Http\Controllers\Painel\LeadWhatsAppController::class, 'send'])->name('leads.whatsapp');
+    Route::get('push/vapid-public-key', [\App\Http\Controllers\Painel\PushSubscriptionController::class, 'publicKey'])->name('push.public-key');
+    Route::post('push/subscribe', [\App\Http\Controllers\Painel\PushSubscriptionController::class, 'store'])->name('push.subscribe');
+    Route::delete('push/subscribe', [\App\Http\Controllers\Painel\PushSubscriptionController::class, 'destroy'])->name('push.unsubscribe');
     Route::get('/relatorios', [\App\Http\Controllers\Painel\RelatorioController::class, 'index'])->name('relatorios.index');
     Route::get('/relatorios/exportar/leads', [\App\Http\Controllers\Painel\RelatorioController::class, 'exportLeads'])->name('relatorios.export.leads');
     Route::get('/relatorios/exportar/imoveis', [\App\Http\Controllers\Painel\RelatorioController::class, 'exportImoveis'])->name('relatorios.export.imoveis');
@@ -102,9 +133,11 @@ Route::middleware(['auth', 'verified', 'tenant', 'subscribed', 'tenant.2fa'])->p
     Route::post('leads/{lead}/converter-cliente', [LeadController::class, 'convertToCliente'])->name('leads.convert');
     Route::post('leads/{lead}/interacoes', [LeadController::class, 'storeInteracao'])->name('leads.interacoes.store');
     Route::get('perfil', [\App\Http\Controllers\Painel\ProfileController::class, 'show'])->name('perfil');
+    Route::put('perfil/notificacoes', [\App\Http\Controllers\Painel\ProfileController::class, 'updateNotifications'])->name('perfil.notificacoes');
     Route::get('perfil/2fa', [\App\Http\Controllers\Painel\ProfileController::class, 'twoFactor'])
         ->middleware('password.confirm')
         ->name('perfil.2fa');
+
     Route::middleware('plan.feature:api')->prefix('integracoes')->name('integracoes.')->group(function () {
         Route::get('/', [\App\Http\Controllers\Painel\IntegracaoController::class, 'index'])->name('index');
         Route::post('/tokens', [\App\Http\Controllers\Painel\IntegracaoController::class, 'storeToken'])->name('tokens.store');
@@ -115,6 +148,12 @@ Route::middleware(['auth', 'verified', 'tenant', 'subscribed', 'tenant.2fa'])->p
         Route::get('/webhooks/{webhook}', [\App\Http\Controllers\Painel\WebhookController::class, 'show'])->name('webhooks.show');
         Route::delete('/webhooks/{webhook}', [\App\Http\Controllers\Painel\WebhookController::class, 'destroy'])->name('webhooks.destroy');
     });
+    Route::get('portais', [\App\Http\Controllers\Painel\PortalFeedController::class, 'index'])->name('portais.index');
+    Route::post('portais/sincronizar', [\App\Http\Controllers\Painel\PortalFeedController::class, 'sync'])->name('portais.sync');
+    Route::get('automacao', [\App\Http\Controllers\Painel\LeadAutomationController::class, 'index'])->name('automacao.index');
+    Route::patch('automacao/{rule}/toggle', [\App\Http\Controllers\Painel\LeadAutomationController::class, 'toggle'])->name('automacao.toggle');
+    Route::post('buscas-salvas', [\App\Http\Controllers\Painel\SavedSearchController::class, 'store'])->name('buscas.store');
+    Route::delete('buscas-salvas/{savedSearch}', [\App\Http\Controllers\Painel\SavedSearchController::class, 'destroy'])->name('buscas.destroy');
     Route::get('privacidade/exportar', [\App\Http\Controllers\Painel\DataPrivacyController::class, 'export'])
         ->middleware(['password.confirm', 'throttle:privacy-export'])
         ->name('privacidade.export');
@@ -135,6 +174,7 @@ Route::middleware(['auth', 'verified', 'tenant', 'subscribed', 'tenant.2fa'])->p
         Route::get('visitas/criar', [\App\Http\Controllers\Painel\VisitaController::class, 'create'])->name('visitas.create');
         Route::post('visitas', [\App\Http\Controllers\Painel\VisitaController::class, 'store'])->name('visitas.store');
         Route::get('visitas/{visita}', [\App\Http\Controllers\Painel\VisitaController::class, 'show'])->name('visitas.show');
+        Route::get('visitas/{visita}/ics', [\App\Http\Controllers\Painel\VisitaController::class, 'ics'])->name('visitas.ics');
         Route::patch('visitas/{visita}/status', [\App\Http\Controllers\Painel\VisitaController::class, 'updateStatus'])->name('visitas.status');
         Route::delete('visitas/{visita}', [\App\Http\Controllers\Painel\VisitaController::class, 'destroy'])->name('visitas.destroy');
     });

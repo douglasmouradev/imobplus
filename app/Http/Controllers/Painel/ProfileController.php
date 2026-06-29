@@ -22,7 +22,26 @@ class ProfileController extends Controller
                     ->where('id', '!=', $request->user()->id)
                     ->exists()
                 : false,
+            'notificationLabels' => \App\Support\NotificationPreferences::labels(),
+            'notificationPrefs' => $request->user()->preferencias_notificacao ?? [],
         ]);
+    }
+
+    public function updateNotifications(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+        $keys = array_keys(\App\Support\NotificationPreferences::labels());
+
+        $input = [];
+        foreach ($keys as $key) {
+            $input[$key] = $request->boolean($key);
+        }
+
+        $user->update([
+            'preferencias_notificacao' => \App\Support\NotificationPreferences::merge($user, $input),
+        ]);
+
+        return back()->with('status', 'Preferências de notificação salvas.');
     }
 
     public function twoFactor(Request $request): View|RedirectResponse

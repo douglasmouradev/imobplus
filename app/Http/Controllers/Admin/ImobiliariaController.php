@@ -45,10 +45,12 @@ class ImobiliariaController extends Controller
             ->loadCount(['usuarios', 'imoveis']);
 
         $assinatura = $imobiliaria->subscription('default');
+        $health = app(\App\Services\Admin\TenantHealthService::class)->snapshot($imobiliaria);
 
         return view('admin.imobiliarias.show', [
             'imobiliaria' => $imobiliaria,
             'assinatura' => $assinatura,
+            'health' => $health,
         ]);
     }
 

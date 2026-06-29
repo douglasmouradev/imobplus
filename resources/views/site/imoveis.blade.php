@@ -37,6 +37,14 @@
     @endif
 </form>
 
+<div class="mb-4 flex justify-end">
+    <button type="button" id="site-map-locate" class="rounded-lg border border-border-subtle bg-white px-3 py-2 text-sm text-ink-muted hover:text-ink">
+        Perto de mim
+    </button>
+</div>
+<div id="site-map" class="mb-8 h-80 w-full overflow-hidden rounded-xl border border-border-subtle" aria-label="Mapa de imóveis"></div>
+<script>window.__imobMapDataUrl = @json(route('site.map.data', $imobiliaria->subdominio));</script>
+
 @if ($imoveis->isEmpty())
     <x-ui.card class="py-4">
         <x-ui.empty-state

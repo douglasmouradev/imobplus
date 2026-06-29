@@ -41,8 +41,10 @@ class GenerateContratoPdfJob implements ShouldQueue
 
         $path = MediaStorage::tenantPath($this->imobiliariaId, 'documentos/contratos/contrato-'.$contrato->id.'.pdf');
 
+        $view = config('imobplus.pdf_views.contrato', 'pdf.contrato');
+
         $pdf->storeFromView(
-            view('pdf.contrato', compact('contrato', 'imobiliaria')),
+            view($view, compact('contrato', 'imobiliaria')),
             $path,
         );
 

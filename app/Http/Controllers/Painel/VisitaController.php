@@ -100,6 +100,24 @@ class VisitaController extends Controller
             ->with('status', 'Visita removida.');
     }
 
+    public function ics(Visita $visita): \Symfony\Component\HttpFoundation\Response
+    {
+        $this->authorize('view', $visita);
+        $visita->load(['imovel', 'lead']);
+
+        $start = $visita->agendada_para?->utc()->format('Ymd\THis\Z') ?? now()->utc()->format('Ymd\THis\Z');
+        $end = $visita->agendada_para?->copy()->addHour()->utc()->format('Ymd\THis\Z') ?? now()->addHour()->utc()->format('Ymd\THis\Z');
+        $summary = 'Visita: '.($visita->imovel?->titulo ?? 'Imóvel');
+        $description = 'Contato: '.($visita->lead?->nome ?? '—');
+
+        $ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Imob+//PT\r\nBEGIN:VEVENT\r\nUID:visita-{$visita->id}@imobplus\r\nDTSTAMP:{$start}\r\nDTSTART:{$start}\r\nDTEND:{$end}\r\nSUMMARY:{$summary}\r\nDESCRIPTION:{$description}\r\nEND:VEVENT\r\nEND:VCALENDAR";
+
+        return response($ics, 200, [
+            'Content-Type' => 'text/calendar; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="visita-'.$visita->id.'.ics"',
+        ]);
+    }
+
     /**
      * @return array<string, mixed>
      */

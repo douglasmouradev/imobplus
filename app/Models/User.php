@@ -19,7 +19,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
-#[Fillable(['imobiliaria_id', 'name', 'email', 'password', 'terms_accepted_at', 'privacy_version', 'terms_accepted_ip'])]
+#[Fillable(['imobiliaria_id', 'name', 'email', 'password', 'terms_accepted_at', 'privacy_version', 'terms_accepted_ip', 'preferencias_notificacao'])]
 #[Hidden(['password', 'remember_token', 'two_factor_recovery_codes', 'two_factor_secret'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -49,6 +49,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'password' => 'hashed',
             'is_super_admin' => 'boolean',
             'terms_accepted_at' => 'datetime',
+            'preferencias_notificacao' => 'array',
         ];
     }
 

@@ -41,8 +41,10 @@ class GeneratePropostaPdfJob implements ShouldQueue
 
         $path = MediaStorage::tenantPath($this->imobiliariaId, 'documentos/propostas/proposta-'.$proposta->id.'.pdf');
 
+        $view = config('imobplus.pdf_views.proposta', 'pdf.proposta');
+
         $pdf->storeFromView(
-            view('pdf.proposta', compact('proposta', 'imobiliaria')),
+            view($view, compact('proposta', 'imobiliaria')),
             $path,
         );
 

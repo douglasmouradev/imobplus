@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use Illuminate\Contracts\Support\Responsable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\Rule;
@@ -13,7 +14,7 @@ use Laravel\Fortify\Http\Controllers\NewPasswordController as FortifyNewPassword
 
 class NewPasswordController extends FortifyNewPasswordController
 {
-    public function store(Request $request)
+    public function store(Request $request): Responsable
     {
         $request->validate([
             'token' => ['required'],

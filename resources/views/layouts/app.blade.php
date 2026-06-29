@@ -8,5 +8,6 @@
     @yield('body')
     <x-ui.confirm-dialog />
     <x-cookie-consent />
+    @include('layouts.partials.ai-widget')
 </body>
 </html>

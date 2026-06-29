@@ -128,10 +128,10 @@ class PublicSiteTest extends TestCase
             'publicado_em' => now(),
         ]);
 
-        $response = $this->get(route('site.sitemap', 'alpha-imoveis'));
+        $response = $this->get(route('site.sitemap', $imobiliaria->subdominio));
 
         $response->assertOk()
-            ->assertSee(route('site.imovel', ['subdominio' => 'alpha-imoveis', 'imovel' => $imovel]), false);
+            ->assertSee(route('site.imovel', ['subdominio' => $imobiliaria->subdominio, 'imovel' => $imovel]), false);
 
         $this->assertStringContainsString('application/xml', (string) $response->headers->get('Content-Type'));
     }

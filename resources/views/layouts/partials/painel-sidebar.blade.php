@@ -30,6 +30,8 @@
     if (auth()->user()->can('configuracoes.gerenciar')) {
         $nav[] = ['route' => 'painel.relatorios.index', 'label' => 'Relatórios', 'match' => 'painel.relatorios.*'];
         $nav[] = ['route' => 'painel.atividade.index', 'label' => 'Atividade', 'match' => 'painel.atividade.*'];
+        $nav[] = ['route' => 'painel.portais.index', 'label' => 'Portais', 'match' => 'painel.portais.*'];
+        $nav[] = ['route' => 'painel.automacao.index', 'label' => 'Automação', 'match' => 'painel.automacao.*'];
         $nav[] = ['route' => 'painel.importacao.index', 'label' => 'Importar', 'match' => 'painel.importacao.*'];
         $nav[] = ['route' => 'painel.configuracoes.edit', 'label' => 'Configurações', 'match' => 'painel.configuracoes.*'];
     }

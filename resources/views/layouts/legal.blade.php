@@ -27,5 +27,6 @@
     </footer>
 
     <x-cookie-consent />
+    @include('layouts.partials.ai-widget')
 </body>
 </html>

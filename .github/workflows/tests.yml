@@ -36,6 +36,9 @@ jobs:
       - name: Lint PHP
         run: vendor/bin/pint --test
 
+      - name: Static analysis
+        run: vendor/bin/phpstan analyse --memory-limit=512M
+
       - name: Copy environment
         run: cp .env.example .env
 
@@ -44,3 +47,38 @@ jobs:
 
       - name: Run tests
         run: php artisan test
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, gd
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          composer install --no-interaction --prefer-dist
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Prepare app
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          touch database/database.sqlite
+          php artisan migrate --force
+          npm run build
+
+      - name: Run Playwright
+        run: npx playwright test
+        env:
+          CI: true

@@ -14,6 +14,7 @@ class DashboardController extends Controller
             'metrics' => $metrics->snapshot(),
             'recentes' => $metrics->recentImobiliarias(),
             'distribuicaoPlanos' => $metrics->distribuicaoPlanos(),
+            'activationFunnel' => $metrics->activationFunnel(),
         ]);
     }
 }

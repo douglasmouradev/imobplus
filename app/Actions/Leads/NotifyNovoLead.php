@@ -5,11 +5,14 @@ namespace App\Actions\Leads;
 use App\Models\Lead;
 use App\Models\User;
 use App\Notifications\NovoLeadRecebido;
+use App\Services\Push\PushNotificationService;
 use App\Support\WebhookDispatcher;
 use Illuminate\Support\Facades\Notification;
 
 class NotifyNovoLead
 {
+    public function __construct(private PushNotificationService $push) {}
+
     public function execute(Lead $lead): void
     {
         $destinatarios = User::query()
@@ -22,7 +25,8 @@ class NotifyNovoLead
                 }
             })
             ->get()
-            ->unique('id');
+            ->unique('id')
+            ->filter(fn (User $user) => \App\Support\NotificationPreferences::wants($user, 'novo_lead'));
 
         if ($destinatarios->isNotEmpty()) {
             Notification::send($destinatarios, new NovoLeadRecebido($lead));
@@ -38,5 +42,7 @@ class NotifyNovoLead
             'imovel_id' => $lead->imovel_id,
             'created_at' => $lead->created_at?->toIso8601String(),
         ]);
+
+        $this->push->notifyNewLead($lead);
     }
 }

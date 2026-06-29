@@ -50,7 +50,8 @@ class SendWeeklySummaries extends Command
             $recipients = User::query()
                 ->where('imobiliaria_id', $imobiliaria->id)
                 ->whereHas('roles', fn ($q) => $q->whereIn('name', ['dono', 'gerente']))
-                ->get();
+                ->get()
+                ->filter(fn (User $u) => \App\Support\NotificationPreferences::wants($u, 'weekly_summary'));
 
             Notification::send($recipients, new WeeklySummaryNotification($metrics));
             $sent += $recipients->count();

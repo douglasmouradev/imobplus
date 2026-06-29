@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use App\Notifications\WelcomeNotification;
 use App\Rules\Turnstile;
+use App\Services\Automation\LeadAutomationEngine;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Validator;
@@ -84,6 +85,8 @@ class RegisterImobiliaria
             $user->sendEmailVerificationNotification();
 
             $user->assignRole('dono');
+
+            LeadAutomationEngine::seedDefaults($imobiliaria->id);
 
             Notification::send($user, new WelcomeNotification($imobiliaria));
 

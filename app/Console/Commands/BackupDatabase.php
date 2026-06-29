@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Support\BackupStorage;
 use App\Support\DatabaseBackup;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
@@ -16,7 +17,6 @@ class BackupDatabase extends Command
     {
         $connection = config('database.default');
         $config = config("database.connections.{$connection}");
-
         $driver = $config['driver'] ?? '';
 
         if (! in_array($driver, ['mysql', 'sqlite'], true)) {
@@ -33,13 +33,12 @@ class BackupDatabase extends Command
 
         if ($driver === 'sqlite') {
             if (! DatabaseBackup::viaPhp($config, $path)) {
-                $this->error('Falha ao gerar backup SQLite.');
+                BackupStorage::logFailure($filename, 'Falha no export PHP (sqlite)');
 
                 return self::FAILURE;
             }
 
-            $this->info('Backup salvo em: '.$path);
-            $this->line('Método: php (sqlite)');
+            $this->finalize($filename, 'php', $path);
 
             return self::SUCCESS;
         }
@@ -47,15 +46,30 @@ class BackupDatabase extends Command
         $result = DatabaseBackup::create($config, $path);
 
         if (! $result['ok']) {
-            $this->error('Falha ao gerar backup. Instale mysqldump, use Docker (MySQL no compose) ou verifique a conexão do banco.');
-            $this->line('Dica Windows: defina IMOBPLUS_MYSQLDUMP_PATH no .env ou suba o MySQL com docker compose up -d mysql');
+            BackupStorage::logFailure($filename, 'Nenhum método de backup disponível');
+
+            $this->error('Falha ao gerar backup. Instale mysqldump, use Docker ou verifique a conexão.');
+            $this->line('Dica: IMOBPLUS_MYSQLDUMP_PATH ou docker compose up -d mysql');
 
             return self::FAILURE;
         }
 
-        $this->info('Backup salvo em: '.$path);
-        $this->line('Método: '.$result['method']);
+        $this->finalize($filename, $result['method'], $path);
 
         return self::SUCCESS;
+    }
+
+    private function finalize(string $filename, string $method, string $path): void
+    {
+        $remote = BackupStorage::uploadToRemote($path, $filename);
+        BackupStorage::logSuccess($filename, $method, $path, $remote);
+        BackupStorage::pruneLocal((int) config('imobplus.backup_keep_days', 7));
+
+        $this->info('Backup salvo em: '.$path);
+        $this->line('Método: '.$method);
+
+        if ($remote) {
+            $this->line('Remoto: '.$remote);
+        }
     }
 }

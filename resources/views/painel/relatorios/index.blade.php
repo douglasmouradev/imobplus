@@ -15,6 +15,26 @@
     </div>
 
     <x-ui.card>
+        <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Funil de vendas</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            @foreach ($funil['etapas'] as $etapa)
+                <div class="rounded-xl bg-surface p-4 text-center">
+                    <p class="text-2xl font-semibold text-ink">{{ $etapa['total'] }}</p>
+                    <p class="mt-1 text-xs text-ink-muted">{{ $etapa['nome'] }}</p>
+                </div>
+            @endforeach
+        </div>
+        <div class="mt-6 grid gap-4 text-sm sm:grid-cols-3">
+            <p>Taxa visita: <strong>{{ $funil['taxa_visita'] }}%</strong></p>
+            <p>Taxa proposta: <strong>{{ $funil['taxa_proposta'] }}%</strong></p>
+            <p>Taxa fechamento: <strong>{{ $funil['taxa_fechamento'] }}%</strong></p>
+        </div>
+        @if ($funil['tempo_medio_fechamento_horas'])
+            <p class="mt-4 text-sm text-ink-muted">Tempo médio até fechamento: {{ $funil['tempo_medio_fechamento_horas'] }} horas</p>
+        @endif
+    </x-ui.card>
+
+    <x-ui.card>
         <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Funil de leads</h2>
         <div class="mt-6 space-y-3">
             @foreach ($conversao as $item)

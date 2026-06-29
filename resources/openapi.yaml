@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Imob+ API
-  version: 1.0.0
+  version: 1.1.0
   description: API REST para integrações Enterprise (Sanctum).
 servers:
   - url: /api/v1
@@ -19,6 +19,28 @@ paths:
       responses:
         '200':
           description: Lista paginada
+    post:
+      summary: Criar imóvel
+      tags: [Imóveis]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [titulo, tipo, finalidade, valor, cidade, bairro]
+              properties:
+                titulo: { type: string }
+                tipo: { type: string }
+                finalidade: { type: string, enum: [venda, aluguel] }
+                valor: { type: number }
+                cidade: { type: string }
+                bairro: { type: string }
+                latitude: { type: number, format: float }
+                longitude: { type: number, format: float }
+      responses:
+        '201':
+          description: Imóvel criado
   /imoveis/{id}:
     get:
       summary: Detalhe do imóvel
@@ -31,6 +53,101 @@ paths:
       responses:
         '200':
           description: Imóvel
+    patch:
+      summary: Atualizar imóvel
+      tags: [Imóveis]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Imóvel atualizado
+    delete:
+      summary: Excluir imóvel
+      tags: [Imóveis]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204':
+          description: Imóvel removido
+  /clientes:
+    get:
+      summary: Listar clientes
+      tags: [Clientes]
+      responses:
+        '200':
+          description: Lista paginada
+    post:
+      summary: Criar cliente
+      tags: [Clientes]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nome]
+              properties:
+                nome: { type: string }
+                email: { type: string, format: email }
+                telefone: { type: string }
+      responses:
+        '201':
+          description: Cliente criado
+  /clientes/{id}:
+    get:
+      summary: Detalhe do cliente
+      tags: [Clientes]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Cliente
+  /visitas:
+    get:
+      summary: Listar visitas
+      tags: [Visitas]
+      responses:
+        '200':
+          description: Lista paginada
+    post:
+      summary: Agendar visita
+      tags: [Visitas]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [imovel_id, lead_id, agendada_para]
+              properties:
+                imovel_id: { type: integer }
+                lead_id: { type: integer }
+                corretor_id: { type: integer }
+                agendada_para: { type: string, format: date-time }
+      responses:
+        '201':
+          description: Visita criada
+  /visitas/{id}:
+    get:
+      summary: Detalhe da visita
+      tags: [Visitas]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Visita
   /leads:
     get:
       summary: Listar leads

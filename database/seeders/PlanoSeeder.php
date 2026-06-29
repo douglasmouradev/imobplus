@@ -19,7 +19,7 @@ class PlanoSeeder extends Seeder
                 'limite_imoveis' => 30,
                 'limite_usuarios' => 3,
                 'dias_trial' => 14,
-                'recursos' => ['site_publico', 'crm_basico'],
+                'recursos' => ['site_publico', 'crm_basico', 'ia_assistente'],
                 'ordem' => 1,
             ],
             [
@@ -31,7 +31,7 @@ class PlanoSeeder extends Seeder
                 'limite_imoveis' => 150,
                 'limite_usuarios' => 10,
                 'dias_trial' => 14,
-                'recursos' => ['site_publico', 'crm_completo', 'agenda'],
+                'recursos' => ['site_publico', 'crm_completo', 'agenda', 'ia_assistente'],
                 'ordem' => 2,
             ],
             [
@@ -43,7 +43,7 @@ class PlanoSeeder extends Seeder
                 'limite_imoveis' => 9999,
                 'limite_usuarios' => 50,
                 'dias_trial' => 14,
-                'recursos' => ['site_publico', 'crm_completo', 'agenda', 'propostas', 'financeiro', 'api'],
+                'recursos' => ['site_publico', 'crm_completo', 'agenda', 'propostas', 'financeiro', 'api', 'ia_assistente'],
                 'ordem' => 3,
             ],
         ];

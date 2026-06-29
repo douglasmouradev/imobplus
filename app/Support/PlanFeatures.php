@@ -30,6 +30,7 @@ class PlanFeatures
             'propostas' => 'Propostas e contratos',
             'financeiro' => 'Comissões e financeiro',
             'api' => 'API REST',
+            'ia_assistente' => 'Assistente de IA',
         ];
     }
 

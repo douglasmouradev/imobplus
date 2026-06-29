@@ -24,7 +24,7 @@ class SendVisitaReminders extends Command
             ->whereBetween('agendada_para', [now(), now()->addDay()])
             ->with('corretor')
             ->each(function (Visita $visita) use (&$sent) {
-                if ($visita->corretor) {
+                if ($visita->corretor && \App\Support\NotificationPreferences::wants($visita->corretor, 'visita_reminder')) {
                     Notification::send($visita->corretor, new VisitaReminderNotification($visita));
                     $sent++;
                 }

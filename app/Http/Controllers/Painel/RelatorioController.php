@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Services\TenantContext;
 use App\Support\CorretorVisibility;
 use App\Support\CsvExporter;
+use App\Support\SalesFunnelMetrics;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -49,7 +50,12 @@ class RelatorioController extends Controller
             'total' => (clone $leadQuery)->where('estagio', $e)->count(),
         ]);
 
-        return view('painel.relatorios.index', compact('corretores', 'imoveisParados', 'conversao'));
+        return view('painel.relatorios.index', [
+            'corretores' => $corretores,
+            'imoveisParados' => $imoveisParados,
+            'conversao' => $conversao,
+            'funil' => SalesFunnelMetrics::forUser($user),
+        ]);
     }
 
     public function exportLeads(Request $request): StreamedResponse

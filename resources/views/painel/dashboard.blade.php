@@ -17,8 +17,13 @@
                     <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Primeiros passos</h2>
                     <p class="mt-1 text-sm text-ink-muted">{{ $onboardingProgress }}% concluído</p>
                 </div>
-                <div class="h-2 w-32 overflow-hidden rounded-full bg-surface">
-                    <div class="h-full rounded-full bg-accent" style="width: {{ $onboardingProgress }}%"></div>
+                <div class="flex items-center gap-3">
+                    <button type="button" data-onboarding-tour-start class="text-sm font-medium text-accent hover:underline">
+                        Tour guiado
+                    </button>
+                    <div class="h-2 w-32 overflow-hidden rounded-full bg-surface">
+                        <div class="h-full rounded-full bg-accent" style="width: {{ $onboardingProgress }}%"></div>
+                    </div>
                 </div>
             </div>
             <ul class="mt-4 space-y-2 text-sm">

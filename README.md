@@ -51,7 +51,7 @@ http://localhost:8000/site/alpha-imoveis
 
 | Rota | Descrição |
 |------|-----------|
-| `/painel` | Dashboard, imóveis, clientes, leads (kanban), relatórios, atividade, importação CSV, visitas, propostas, contratos, comissões, equipe, integrações |
+| `/painel` | Dashboard, imóveis, clientes, leads (kanban), relatórios, atividade, importação CSV, visitas, propostas, contratos, comissões, equipe, integrações, **assistente de IA** |
 | `/assinatura` | Planos e billing Stripe |
 | `/site/{subdominio}` | Site público, comparador, PWA, feed XML portais, página Sobre |
 | `/admin` | Super admin da plataforma (2FA obrigatório) |
@@ -87,7 +87,76 @@ IMOBPLUS_MYSQLDUMP_PATH="C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqldump.e
 
 Ou suba o MySQL do projeto: `docker compose up -d mysql` (usa backup via Docker automaticamente).
 
-Cada imobiliária expõe `GET /site/{subdominio}/feed.xml` (formato VRSync) para integração com ZAP, Viva Real e similares.
+Backups remotos (S3), rotação e alertas:
+
+```env
+IMOBPLUS_BACKUP_DISK=s3
+IMOBPLUS_BACKUP_KEEP_DAYS=7
+IMOBPLUS_BACKUP_ALERT_EMAIL=ops@seudominio.com
+```
+
+Comandos: `php artisan imob:backup` (diário 03:00) e `php artisan imob:prune-backups` (03:30).
+
+Cada imobiliária expõe `GET /site/{subdominio}/feed.xml` (formato VRSync) para integração com ZAP, Viva Real e similares. Validação e logs em **Painel → Portais**.
+
+### Sprint G/H/I (recursos recentes)
+
+- **Portais**: validação do feed XML + histórico de acessos
+- **Mapa no site**: imóveis com latitude/longitude em `/site/{sub}/imoveis`
+- **PWA**: manifest + service worker (`/sw.js`)
+- **Visitas**: exportação `.ics` para calendário
+- **Notificações**: preferências por usuário no perfil
+- **Onboarding**: tour guiado no dashboard
+- **Admin**: funil de ativação (cadastro → imóvel → lead → assinatura)
+- **PDFs**: views customizáveis via `IMOBPLUS_PDF_VIEW_PROPOSTA` / `CONTRATO`
+- **CI**: PHPStan (Larastan) + Playwright E2E
+- **Deploy**: workflow SSH com secrets `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_KEY`, `DEPLOY_PATH`
+- **Assistente de IA** (OpenAI): chat flutuante em **todas as páginas**, descrição de imóveis, análise de leads — **todos os planos**
+
+### Sprint J — alto impacto (WhatsApp, ZAP, Push)
+
+- **WhatsApp**: envio na ficha do lead + botão **Enviar WhatsApp** após análise IA
+- **Evolution API**: `IMOBPLUS_WHATSAPP_DRIVER=evolution` + webhook de mensagens recebidas
+- **ZAP Imóveis**: push via API (`POST /listings`) quando chave configurada
+- **Push PWA**: notificações de novo lead (`php artisan imob:generate-vapid-keys`)
+
+- **Geocodificação**: latitude/longitude automáticas ao salvar imóvel (BrasilAPI + Nominatim)
+- **Portais**: sincronização ZAP/Viva Real/OLX com status por imóvel + botão sincronizar
+- **Automação de leads**: regras (round-robin, alertas, WhatsApp) em **Painel → Automação**
+- **WhatsApp API**: driver Evolution API configurável no `.env`
+- **Busca avançada**: filtros extras em imóveis + buscas salvas
+- **Funil de vendas**: métricas lead → visita → proposta → contrato em Relatórios
+- **PWA do painel**: instalável via `/painel/manifest.json`
+- **Kanban em tempo quase real**: polling atualiza cards movidos por outros usuários
+- **Mapa**: botão "Perto de mim" no site público
+- **Admin**: score de saúde por tenant
+- **IA**: contexto com dados reais do tenant + logs de uso + retenção configurável
+
+### Assistente de IA
+
+Disponível em **todas as páginas** e **todos os planos** (visitantes, painel, site, admin). Configure no `.env`:
+
+```env
+IMOBPLUS_AI_ENABLED=true
+IMOBPLUS_AI_MOCK_IN_LOCAL=true
+IMOBPLUS_OPENAI_API_KEY=sk-...
+IMOBPLUS_AI_MODEL=gpt-4o-mini
+```
+
+Sem chave OpenAI, em **local** o assistente funciona em **modo demonstração** com respostas pré-definidas. Com a chave, usa GPT.
+
+- Botão flutuante no canto inferior direito (qualquer página)
+- **Gerar descrição com IA** no formulário de imóveis
+- **Analisar lead com IA** na ficha do lead (score + mensagem sugerida)
+
+Comandos agendados adicionais:
+
+| Comando | Descrição |
+|---------|-----------|
+| `imob:sync-portals` | Sincroniza imóveis com portais (04:00) |
+| `imob:run-lead-automations` | Regras para leads parados |
+| `imob:prune-ai-logs` | Remove logs antigos da IA |
+
 
 ## Produção
 
@@ -107,10 +176,12 @@ PDFs e fotos são processados em fila (`GeneratePropostaPdfJob`, `ProcessImovelF
 ```bash
 php artisan test
 vendor/bin/pint --test
+vendor/bin/phpstan analyse
 npm run build
+npm run test:e2e
 ```
 
-CI executa testes, Pint e build do frontend.
+CI executa testes, Pint, PHPStan, build do frontend e Playwright.
 
 ## Variáveis
 
@@ -133,6 +204,21 @@ CI executa testes, Pint e build do frontend.
 | `IMOBPLUS_API_TOKEN_TTL_DAYS` | Expiração padrão de tokens API |
 | `IMOBPLUS_REQUIRE_DOMAIN_VERIFICATION` | Exige DNS verificado para domínio custom |
 | `IMOBPLUS_LEAD_SLA_HOURS` | Horas para alerta de lead parado |
+| `IMOBPLUS_BACKUP_DISK` | Disco remoto para backups (`s3`, etc.) |
+| `IMOBPLUS_BACKUP_KEEP_DAYS` | Dias para manter backups locais |
+| `IMOBPLUS_BACKUP_ALERT_EMAIL` | E-mail de alerta se backup falhar |
+| `IMOBPLUS_PDF_VIEW_PROPOSTA` | View Blade do PDF de proposta |
+| `IMOBPLUS_PDF_VIEW_CONTRATO` | View Blade do PDF de contrato |
+| `IMOBPLUS_AI_ENABLED` | Ativa assistente de IA |
+| `IMOBPLUS_AI_MOCK_IN_LOCAL` | Modo demo sem OpenAI (só local) |
+| `IMOBPLUS_OPENAI_API_KEY` | Chave API OpenAI |
+| `IMOBPLUS_AI_MODEL` | Modelo (padrão: gpt-4o-mini) |
+| `IMOBPLUS_AI_DAILY_LIMIT` | Limite diário de requisições por imobiliária |
+| `IMOBPLUS_AI_RETENTION_DAYS` | Dias para manter logs da IA |
+| `IMOBPLUS_GEOCODING_ENABLED` | Geocodificar imóveis automaticamente |
+| `IMOBPLUS_WHATSAPP_DRIVER` | `link` ou `evolution` |
+| `IMOBPLUS_PORTAL_SYNC_ENABLED` | Ativa sync com portais |
+| `IMOBPLUS_PORTAL_DRIVERS` | Portais: zap,vivareal,olx |
 
 ### Stripe (checkout de planos)
 

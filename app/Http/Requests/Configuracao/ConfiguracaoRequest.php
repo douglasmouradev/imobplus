@@ -26,6 +26,10 @@ class ConfiguracaoRequest extends FormRequest
             'lead_round_robin' => ['nullable', 'boolean'],
             'api_allowed_ips' => ['nullable', 'string', 'max:500'],
             'sobre_texto' => ['nullable', 'string', 'max:10000'],
+            'portal_zap_api_key' => ['nullable', 'string', 'max:255'],
+            'portal_zap_api_url' => ['nullable', 'url', 'max:255'],
+            'portal_vivareal_api_key' => ['nullable', 'string', 'max:255'],
+            'portal_olx_api_key' => ['nullable', 'string', 'max:255'],
             'logo' => ['nullable', 'image', 'max:2048'],
             'remover_logo' => ['nullable', 'boolean'],
         ];
@@ -48,6 +52,10 @@ class ConfiguracaoRequest extends FormRequest
                 ? array_values(array_filter(array_map('trim', explode(',', (string) $this->input('api_allowed_ips')))))
                 : [],
             'sobre_texto' => $this->input('sobre_texto'),
+            'portal_zap_api_key' => $this->input('portal_zap_api_key'),
+            'portal_zap_api_url' => $this->input('portal_zap_api_url'),
+            'portal_vivareal_api_key' => $this->input('portal_vivareal_api_key'),
+            'portal_olx_api_key' => $this->input('portal_olx_api_key'),
         ];
     }
 

@@ -1,0 +1,1051 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Instanceof between App\\Models\\User and Illuminate\\Contracts\\Auth\\MustVerifyEmail will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Actions/Fortify/UpdateUserProfileInformation.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: app/Actions/Imoveis/ImportImoveisCsv.php
+
+		-
+			message: '#^Method App\\Actions\\Imoveis\\ProcessImovelFoto\:\:createImage\(\) never returns resource so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Actions/Imoveis/ProcessImovelFoto.php
+
+		-
+			message: '#^Method App\\Actions\\Imoveis\\ProcessImovelFoto\:\:resize\(\) never returns resource so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Actions/Imoveis/ProcessImovelFoto.php
+
+		-
+			message: '#^Method App\\Actions\\Leads\\ConvertLeadToCliente\:\:execute\(\) should return App\\Models\\Cliente but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Actions/Leads/ConvertLeadToCliente.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: app/Actions/Leads/NotifyNovoLead.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Models\\Lead\)\: App\\Models\\Lead given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/AnonymizeCliente.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Models\\Cliente\)\: App\\Models\\Cliente given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/DeleteUserAccount.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Models\\Lead\)\: App\\Models\\Lead given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/DeleteUserAccount.php
+
+		-
+			message: '#^Parameter \#1 \$imobiliaria of method App\\Actions\\Privacy\\AnonymizeOrganizationData\:\:execute\(\) expects App\\Models\\Imobiliaria, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/DeleteUserAccount.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Cliente\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/DeleteUserAccount.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Lead\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/DeleteUserAccount.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 8
+			path: app/Actions/Privacy/ExportImobiliariaData.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: app/Actions/Privacy/ExportImobiliariaData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Comissao\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/Privacy/ExportImobiliariaData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Contrato\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/Privacy/ExportImobiliariaData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Imovel\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/Privacy/ExportImobiliariaData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Lead\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/Privacy/ExportImobiliariaData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Proposta\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/Privacy/ExportImobiliariaData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Visita\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Actions/Privacy/ExportImobiliariaData.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Actions/Privacy/ExportImobiliariaData.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 8
+			path: app/Actions/Privacy/ExportImobiliariaData.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nome\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$subdominio\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$terms_accepted_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 6
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 4
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 3
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, nome\: string, email\: string\|null, telefone\: string\|null, cpf_cnpj\: string\|null, tipo\: mixed, observacoes\: string\|null, criado_em\: string\|null, atualizado_em\: string\|null\}, Closure\(App\\Models\\Cliente\)\: array\{id\: int, nome\: string, email\: string\|null, telefone\: string\|null, cpf_cnpj\: string\|null, tipo\: mixed, observacoes\: string\|null, criado_em\: string\|null, atualizado_em\: string\|null\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, nome\: string, email\: string\|null, telefone\: string\|null, origem\: mixed, estagio\: mixed, observacoes\: string\|null, consentimento_em\: mixed, criado_em\: string\|null, atualizado_em\: string\|null\}, Closure\(App\\Models\\Lead\)\: array\{id\: int, nome\: string, email\: string\|null, telefone\: string\|null, origem\: mixed, estagio\: mixed, observacoes\: string\|null, consentimento_em\: mixed, criado_em\: string\|null, atualizado_em\: string\|null\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, titulo\: string, slug\: string, tipo\: mixed, finalidade\: mixed, status\: mixed, valor\: float, publicado_em\: mixed, criado_em\: string\|null, atualizado_em\: string\|null\}, Closure\(App\\Models\\Imovel\)\: array\{id\: int, titulo\: string, slug\: string, tipo\: mixed, finalidade\: mixed, status\: mixed, valor\: float, publicado_em\: mixed, criado_em\: string\|null, atualizado_em\: string\|null\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Parameter \#1 \$query of method App\\Actions\\Privacy\\ExportUserData\:\:scopedQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Cliente\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Parameter \#1 \$query of method App\\Actions\\Privacy\\ExportUserData\:\:scopedQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Imovel\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Parameter \#1 \$query of method App\\Actions\\Privacy\\ExportUserData\:\:scopedQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Lead\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 6
+			path: app/Actions/Privacy/ExportUserData.php
+
+		-
+			message: '#^Parameter \#1 \$user of static method App\\Support\\NotificationPreferences\:\:wants\(\) expects App\\Models\\User\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SendVisitaReminders.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/ImpersonationController.php
+
+		-
+			message: '#^Parameter \#1 \$user of static method Illuminate\\Support\\Facades\\Auth\:\:login\(\) expects Illuminate\\Contracts\\Auth\\Authenticatable, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Admin/ImpersonationController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Cliente\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/V1/ClienteApiController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Imovel\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/V1/ImovelApiController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Lead\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/V1/LeadApiController.php
+
+		-
+			message: '#^Parameter \#1 \$boolean of function abort_unless expects bool, int\<0, max\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/V1/TokenController.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Laravel\\Sanctum\\PersonalAccessToken\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Api/V1/TokenController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Visita\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/V1/VisitaApiController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Billing/SubscriptionController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:billingPortalUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Billing/SubscriptionController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:config\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Billing/SubscriptionController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:newSubscription\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Billing/SubscriptionController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:subscription\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Billing/SubscriptionController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Cliente\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/ClienteController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Comissao\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Http/Controllers/Painel/ComissaoController.php
+
+		-
+			message: '#^Offset ''valor'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Http/Controllers/Painel/ContratoController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/DashboardController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Cliente\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/DashboardController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Imovel\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/DashboardController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Lead\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/DashboardController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/DataPrivacyController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$subdominio\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/DataPrivacyController.php
+
+		-
+			message: '#^Parameter \#1 \$boolean of function abort_unless expects bool, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/DataPrivacyController.php
+
+		-
+			message: '#^Parameter \#1 \$imobiliaria of method App\\Actions\\Privacy\\ExportImobiliariaData\:\:execute\(\) expects App\\Models\\Imobiliaria, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/DataPrivacyController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$limite_usuarios\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/EquipeController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$caminho\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/ImovelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$limite_imoveis\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/ImovelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$thumb_caminho\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/ImovelController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Painel\\ImovelController\:\:showFoto\(\) should return Illuminate\\Http\\Response but returns Symfony\\Component\\HttpFoundation\\StreamedResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Painel/ImovelController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Imovel\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/ImovelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$conteudo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/LeadController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/LeadController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$realizada_em\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/LeadController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$tipo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/LeadController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$titulo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/LeadController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/LeadController.php
+
+		-
+			message: '#^Cannot call method label\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Http/Controllers/Painel/LeadController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Painel/LeadController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, nome\: string, email\: string\|null, telefone\: string\|null, imovel_titulo\: mixed, update_url\: string, show_url\: string, can_update\: bool\}, Closure\(App\\Models\\Lead\)\: array\{id\: int, nome\: string, email\: string\|null, telefone\: string\|null, imovel_titulo\: mixed, update_url\: string, show_url\: string, can_update\: bool\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/LeadController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Lead\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Http/Controllers/Painel/LeadController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Lead\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/LeadPollingController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$titulo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Cannot call method label\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 6
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Comissao\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 2
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{int, string, mixed, mixed, mixed, string, string\|null, string\|null, mixed, mixed\}, Closure\(App\\Models\\Imovel\)\: array\{int, string, mixed, mixed, mixed, string, string\|null, string\|null, mixed, mixed\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{int, string, string\|null, string\|null, mixed, mixed, mixed, mixed, non\-falsy\-string\|null\}, Closure\(App\\Models\\Lead\)\: array\{int, string, string\|null, string\|null, mixed, mixed, mixed, mixed, non\-falsy\-string\|null\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Imovel\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Lead\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Parameter \#1 \$rows of static method App\\Support\\CsvExporter\:\:download\(\) expects iterable\<int, array\<string, bool\|float\|int\|string\|null\>\>, Illuminate\\Support\\Collection\<int, array\<int, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Http/Controllers/Painel/RelatorioController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{type\: ''cliente'', label\: string, url\: string\}, Closure\(App\\Models\\Cliente\)\: array\{type\: ''cliente'', label\: string, url\: string\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/SearchController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{type\: ''imovel'', label\: string, url\: string\}, Closure\(App\\Models\\Imovel\)\: array\{type\: ''imovel'', label\: string, url\: string\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/SearchController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{type\: ''lead'', label\: string, url\: string\}, Closure\(App\\Models\\Lead\)\: array\{type\: ''lead'', label\: string, url\: string\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/SearchController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Cliente\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/SearchController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Imovel\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/SearchController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Lead\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/SearchController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nome\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/VisitaController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$titulo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Painel/VisitaController.php
+
+		-
+			message: '#^Cannot call method copy\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Painel/VisitaController.php
+
+		-
+			message: '#^Cannot call method utc\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Painel/VisitaController.php
+
+		-
+			message: '#^Parameter \#1 \$query of static method App\\Support\\CorretorVisibility\:\:scope\(\) expects Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Visita\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Painel/VisitaController.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Http/Controllers/Painel/VisitaController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nome" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Painel/VisitaController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>titulo" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Painel/VisitaController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Site\\PwaController\:\:manifest\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Site/PwaController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:config\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Middleware/EnsureApiIpAllowlist.php
+
+		-
+			message: '#^Parameter \#1 \$imobiliaria of static method App\\Support\\PlanFeatures\:\:has\(\) expects App\\Models\\Imobiliaria\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Middleware/EnsurePlanFeature.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:hasActiveAccess\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Middleware/EnsureSubscribed.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:config\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Http/Middleware/EnsureTenantTwoFactor.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ativo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Middleware/EnsureTenantUser.php
+
+		-
+			message: '#^Parameter \#1 \$imobiliaria of static method App\\Services\\TenantContext\:\:set\(\) expects App\\Models\\Imobiliaria\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Middleware/EnsureTenantUser.php
+
+		-
+			message: '#^Parameter \#1 \$imobiliaria of static method App\\Services\\TenantContext\:\:set\(\) expects App\\Models\\Imobiliaria\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Middleware/IdentifyImobiliaria.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/ClienteResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/ClienteResource.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Resources/Api/V1/ClienteResource.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/Api/V1/ClienteResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$capa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/ImovelResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/Api/V1/ImovelResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/ImovelResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ordem\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/ImovelResource.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: app/Http/Resources/Api/V1/ImovelResource.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Resources/Api/V1/ImovelResource.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Resources/Api/V1/ImovelResource.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 3
+			path: app/Http/Resources/Api/V1/ImovelResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LeadResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$titulo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Api/V1/LeadResource.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: app/Http/Resources/Api/V1/LeadResource.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Http/Resources/Api/V1/LeadResource.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Resources/Api/V1/VisitaResource.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Resources/Api/V1/VisitaResource.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/Api/V1/VisitaResource.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/Api/V1/VisitaResource.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of function in_array expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Jobs/DeliverWebhookJob.php
+
+		-
+			message: '#^Instanceof between Laravel\\Cashier\\Billable\|null and App\\Models\\Imobiliaria will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 3
+			path: app/Listeners/SyncPlanoFromStripeWebhook.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 3
+			path: app/Listeners/SyncPlanoFromStripeWebhook.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$imobiliaria_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Cliente.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$imobiliaria_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Comissao.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$imobiliaria_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Consentimento.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$imobiliaria_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Contrato.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$limite_usuarios\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Imobiliaria.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$imobiliaria_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Call to function array_is_list\(\) with array\{\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Offset ''bairro'' on array\{\}\|string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Offset ''complemento'' on array\{\}\|string in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Offset ''itens'' on array\{\}\|string in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Offset ''logradouro'' on array\{\}\|string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Offset ''numero'' on array\{\}\|string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Offset ''uf'' on array\{\}\|string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Offset ''valor_condominio'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Offset ''valor_iptu'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and null will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 2
+			path: app/Models/Imovel.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$imobiliaria_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Lead.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$imobiliaria_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/PortalFeedLog.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$imobiliaria_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Proposta.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$imobiliaria_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Visita.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$titulo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Notifications/NovoLeadRecebido.php
+
+		-
+			message: '#^Cannot call method label\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Notifications/NovoLeadRecebido.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nome\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Notifications/VisitaReminderNotification.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$titulo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Notifications/VisitaReminderNotification.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Notifications/VisitaReminderNotification.php
+
+		-
+			message: '#^Cannot call method label\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Notifications/VisitaReminderNotification.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Notifications/VisitaReminderNotification.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nome" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Notifications/VisitaReminderNotification.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^Parameter \#1 \$imobiliaria of static method App\\Services\\TenantContext\:\:set\(\) expects App\\Models\\Imobiliaria\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Providers/FortifyServiceProvider.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\PlatformMetrics\:\:distribuicaoPlanos\(\) should return Illuminate\\Support\\Collection\<int, array\{plano\: string, total\: int, receita\: float\}\> but returns Illuminate\\Support\\Collection\<int, stdClass\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Admin/PlatformMetrics.php
+
+		-
+			message: '#^Instanceof between Illuminate\\Http\\Request and Illuminate\\Http\\Request will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Support/AuditLogger.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Http\\Request\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Support/AuditLogger.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Support/DashboardCache.php
+
+		-
+			message: '#^Offset string on array\{\}\|string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Support/NotificationPreferences.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$recursos\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/PlanFeatures.php
+
+		-
+			message: '#^Method App\\Support\\PlanFeatures\:\:labels\(\) should return list\<string\> but returns array\{site_publico\: ''Site público'', crm_basico\: ''CRM básico'', crm_completo\: ''CRM completo'', agenda\: ''Agenda de visitas'', propostas\: ''Propostas e…'', financeiro\: ''Comissões e…'', api\: ''API REST''\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/PlanFeatures.php
+
+		-
+			message: '#^Offset string on list\<string\> on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Support/PlanFeatures.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>recursos" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Support/PlanFeatures.php
+
+		-
+			message: '#^Cannot call method label\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Support/SiteSeo.php

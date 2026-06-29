@@ -82,4 +82,32 @@ class PlatformMetrics
             ])
             ->get();
     }
+
+    /**
+     * @return list<array{etapa: string, total: int}>
+     */
+    public function activationFunnel(): array
+    {
+        $total = Imobiliaria::query()->count();
+
+        $comImovel = Imobiliaria::query()
+            ->whereHas('imoveis', fn ($q) => $q->withoutGlobalScopes())
+            ->count();
+
+        $comLead = Imobiliaria::query()
+            ->whereHas('leads')
+            ->count();
+
+        $assinantes = (int) DB::table('subscriptions')
+            ->whereIn('stripe_status', ['active', 'trialing'])
+            ->distinct()
+            ->count('imobiliaria_id');
+
+        return [
+            ['etapa' => 'Cadastro', 'total' => $total],
+            ['etapa' => 'Primeiro imóvel', 'total' => $comImovel],
+            ['etapa' => 'Primeiro lead', 'total' => $comLead],
+            ['etapa' => 'Assinatura ativa', 'total' => $assinantes],
+        ];
+    }
 }

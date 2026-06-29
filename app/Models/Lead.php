@@ -58,4 +58,19 @@ class Lead extends Model
     {
         return $this->hasMany(LeadInteracao::class)->orderByDesc('realizada_em');
     }
+
+    public function visitas(): HasMany
+    {
+        return $this->hasMany(Visita::class);
+    }
+
+    public function propostas(): HasMany
+    {
+        return $this->hasMany(Proposta::class);
+    }
+
+    public function imobiliaria(): BelongsTo
+    {
+        return $this->belongsTo(Imobiliaria::class);
+    }
 }

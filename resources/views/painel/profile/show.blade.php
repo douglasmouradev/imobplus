@@ -29,6 +29,24 @@
         </form>
     </x-ui.card>
 
+    <x-ui.card class="mb-6">
+        <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Notificações por e-mail</h2>
+        <p class="mt-2 text-sm text-ink-muted">Escolha quais alertas deseja receber na sua caixa de entrada.</p>
+        <form method="POST" action="{{ route('painel.perfil.notificacoes') }}" class="mt-6 space-y-3">
+            @csrf
+            @method('PUT')
+            @foreach ($notificationLabels as $key => $label)
+                <label class="flex items-center gap-3 text-sm">
+                    <input type="checkbox" name="{{ $key }}" value="1"
+                           @checked(\App\Support\NotificationPreferences::wants($user, $key))
+                           class="rounded border-border text-accent focus:ring-accent">
+                    {{ $label }}
+                </label>
+            @endforeach
+            <x-ui.button type="submit" size="sm" class="mt-4">Salvar preferências</x-ui.button>
+        </form>
+    </x-ui.card>
+
     <x-ui.card>
         <h2 class="text-sm font-medium uppercase tracking-wider text-ink-muted">Autenticação em dois fatores</h2>
         @if ($twoFactorEnabled)

@@ -19,15 +19,15 @@ class AnonymizeOrganizationData
     public function execute(Imobiliaria $imobiliaria): void
     {
         DB::transaction(function () use ($imobiliaria) {
-            Lead::query()
+            Lead::withoutGlobalScopes()
                 ->where('imobiliaria_id', $imobiliaria->id)
                 ->each(fn (Lead $lead) => $this->anonymizeLead->execute($lead));
 
-            Cliente::query()
+            Cliente::withoutGlobalScopes()
                 ->where('imobiliaria_id', $imobiliaria->id)
                 ->each(fn (Cliente $cliente) => $this->anonymizeCliente->execute($cliente));
 
-            Imovel::query()
+            Imovel::withoutGlobalScopes()
                 ->where('imobiliaria_id', $imobiliaria->id)
                 ->update(['publicado_em' => null]);
 

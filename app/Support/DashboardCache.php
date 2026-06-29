@@ -33,6 +33,6 @@ class DashboardCache
 
     public static function key(int $imobiliariaId, int $userId): string
     {
-        return 'dashboard.'.$imobiliariaId.'.'.$userId;
+        return 'dashboard.v2.'.$imobiliariaId.'.'.$userId;
     }
 }

@@ -124,7 +124,7 @@ class LeadController extends Controller
     public function show(Lead $lead): View
     {
         $this->authorize('view', $lead);
-        $lead->load(['imovel', 'cliente', 'corretor', 'interacoes.user']);
+        $lead->load(['imovel', 'cliente', 'corretor', 'interacoes.user', 'imobiliaria']);
 
         $timeline = collect();
 
@@ -163,6 +163,14 @@ class LeadController extends Controller
             'lead' => $lead,
             'tiposInteracao' => LeadInteracaoTipo::cases(),
             'timeline' => $timeline->sortByDesc('data')->values(),
+            'whatsappApiEnabled' => app(\App\Services\WhatsApp\WhatsAppService::class)->isApiEnabled(),
+            'whatsappUrl' => $lead->telefone && $lead->imobiliaria
+                ? app(\App\Services\WhatsApp\WhatsAppService::class)->buildUrl(
+                    $lead->imobiliaria,
+                    $lead->telefone,
+                    $lead->imobiliaria->config('mensagem_whatsapp', 'Olá!'),
+                )
+                : null,
         ]);
     }
 
